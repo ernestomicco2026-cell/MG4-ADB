@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- generato da i18n.py: non modificare a mano -->
+<resources>
+    <string name="app_name" formatted="false">MG4 ADB</string>
+    <string name="perm_label" formatted="false">Control MG4 ADB</string>
+    <string name="perm_desc" formatted="false">Turn the car\'s ADB on and off through MG4 ADB (signed MG4 apps only)</string>
+    <string name="s_title" formatted="false">Settings</string>
+    <string name="m_reading" formatted="false">Reading the status…</string>
+    <string name="m_on" formatted="false">On</string>
+    <string name="m_off" formatted="false">Off</string>
+    <string name="m_checking" formatted="false">Command sent, checking the status…</string>
+    <string name="m_usb_title" formatted="false">ADB over USB</string>
+    <string name="m_wifi_title" formatted="false">ADB over Wi-Fi</string>
+    <string name="m_usb_how" formatted="false">Connect the computer to the car\'s USB-C port with a data cable.</string>
+    <string name="m_usb_carplay" formatted="false">With ADB over USB on, wired CarPlay and Android Auto may not work: turn it off when you are done.</string>
+    <string name="m_connect">On the computer: %1$s</string>
+    <string name="m_no_ip" formatted="false">No Wi-Fi network: connect the car to Wi-Fi or turn on its hotspot</string>
+    <string name="m_hotspot" formatted="false">car hotspot</string>
+    <string name="m_port" formatted="false">Port</string>
+    <string name="m_port_reset">Back to %1$d</string>
+    <string name="m_port_locked" formatted="false">Turn ADB over Wi-Fi off first to change the port</string>
+    <string name="m_wifi_rule" formatted="false">Turns on only with the lever in P</string>
+    <string name="m_gear_p" formatted="false">lever in P</string>
+    <string name="m_gear_not_p" formatted="false">lever not in P</string>
+    <string name="m_gear_unknown" formatted="false">lever not read</string>
+    <string name="m_gear_reading" formatted="false">reading the lever…</string>
+    <string name="m_warning" formatted="false">Anyone on the car\'s Wi-Fi network can get into the infotainment: use ADB over Wi-Fi only on trusted networks and turn it off when you are done.</string>
+    <string name="m_none_available" formatted="false">On this software ADB cannot be controlled by an app</string>
+    <string name="m_none_available_sub" formatted="false">The function check in Settings → System says what is missing</string>
+    <string name="d_turn_on" formatted="false">Turn on</string>
+    <string name="d_usb_title" formatted="false">Turn on ADB over USB?</string>
+    <string name="d_usb_text" formatted="false">The USB-C port switches to the computer: while it stays on, wired CarPlay and Android Auto may not work. Confirm the computer on the screen the first time.</string>
+    <string name="d_wifi_title" formatted="false">Turn on ADB over Wi-Fi?</string>
+    <string name="d_wifi_text" formatted="false">Anyone on the same Wi-Fi network can get into the infotainment: use it only on trusted networks. It stays on until you turn it off, even after a restart.</string>
+    <string name="e_busy" formatted="false">Another command is running, wait a moment</string>
+    <string name="e_error">Error: %1$s</string>
+    <string name="e_refused">The system refused the command (%1$s)</string>
+    <string name="e_not_park" formatted="false">Put the lever in P</string>
+    <string name="e_gear_unknown" formatted="false">I cannot read the lever: ADB over Wi-Fi stays off</string>
+    <string name="e_bad_port" formatted="false">Invalid port</string>
+    <string name="e_usb_unavailable" formatted="false">ADB over USB is not available on this software</string>
+    <string name="e_wifi_unavailable" formatted="false">ADB over Wi-Fi is not available on this software</string>
+    <string name="e_usb_on_ok" formatted="false">ADB over USB on and verified</string>
+    <string name="e_usb_off_ok" formatted="false">ADB over USB off, USB port as before</string>
+    <string name="e_usb_already_on" formatted="false">ADB over USB was already on</string>
+    <string name="e_usb_already_off" formatted="false">ADB over USB was already off</string>
+    <string name="e_usb_not_changed" formatted="false">Command sent but the status did not change: see the log</string>
+    <string name="e_wifi_on_ok">ADB over Wi-Fi on, port %1$d</string>
+    <string name="e_wifi_already_on">ADB over Wi-Fi was already on, port %1$d</string>
+    <string name="e_wifi_off_ok" formatted="false">ADB over Wi-Fi off</string>
+    <string name="e_wifi_already_off" formatted="false">ADB over Wi-Fi was already off</string>
+    <string name="e_wifi_not_changed" formatted="false">Command sent but adbd is not listening on the port: see the log</string>
+    <string name="e_wifi_external">Still on: port %1$s was set from outside and goes away only by restarting the infotainment</string>
+    <string name="e_all_off_ok" formatted="false">ADB off, everything as originally</string>
+    <string name="e_all_off_partial" formatted="false">Not everything turned off: see the log</string>
+    <string name="k_title" formatted="false">Allow debugging from this computer?</string>
+    <string name="k_text" formatted="false">A connected computer wants to use ADB. Allow it only if it is yours: check that the fingerprint matches your computer.</string>
+    <string name="k_fingerprint" formatted="false">Computer\'s RSA key fingerprint:</string>
+    <string name="k_deny" formatted="false">Deny</string>
+    <string name="k_once" formatted="false">Just this once</string>
+    <string name="k_always" formatted="false">Always allow</string>
+    <string name="k_allowed" formatted="false">Computer allowed</string>
+    <string name="k_denied" formatted="false">Computer denied</string>
+    <string name="s_sec_look" formatted="false">Look and language</string>
+    <string name="s_sec_look_sub" formatted="false">Day/night theme and app language</string>
+    <string name="s_sec_system" formatted="false">System</string>
+    <string name="s_sec_system_sub" formatted="false">Updates, logs, checks, Uninstall</string>
+    <string name="n_setting_sub" formatted="false">On Wi-Fi updates download and install by themselves</string>
+    <string name="s_log" formatted="false">Send logs</string>
+    <string name="s_log_sub" formatted="false">Never the IP address or the network name</string>
+    <string name="s_log_last">Last send: %1$s</string>
+    <string name="s_send_now" formatted="false">Send now</string>
+    <string name="s_sending" formatted="false">Sending the log…</string>
+    <string name="s_sent" formatted="false">Log sent</string>
+    <string name="s_not_sent">Log not sent: %1$s</string>
+    <string name="g_checks" formatted="false">Checks</string>
+    <string name="s_check" formatted="false">Function check</string>
+    <string name="s_check_never" formatted="false">Read-only, turns nothing on</string>
+    <string name="s_check_last">Last: %1$s</string>
+    <string name="s_check_running" formatted="false">Check running…</string>
+    <string name="s_check_btn_run" formatted="false">Run</string>
+    <string name="s_check_done">Check finished: %1$s</string>
+    <string name="s_keys" formatted="false">Allowed computers</string>
+    <string name="s_keys_sub" formatted="false">Forget them all: next time every computer must be confirmed again</string>
+    <string name="s_keys_btn" formatted="false">Forget</string>
+    <string name="s_keys_done" formatted="false">Allowed computers forgotten</string>
+    <string name="s_keys_failed">Failed: %1$s</string>
+    <string name="d_keys_title" formatted="false">Forget the allowed computers?</string>
+    <string name="d_keys_text" formatted="false">Every computer will have to be confirmed again on the car\'s screen.</string>
+    <string name="s_uninstall_sub" formatted="false">First turns ADB over USB and Wi-Fi off and puts everything back as originally</string>
+    <string name="d_uninstall_title" formatted="false">Uninstall MG4 ADB?</string>
+    <string name="d_uninstall_text" formatted="false">First I turn ADB over USB and Wi-Fi off, put the USB port back as it was and forget the allowed computers. If turning off is not confirmed, the app stays installed.</string>
+    <string name="u_turning_off" formatted="false">Turning everything off before uninstalling…</string>
+    <string name="u_not_uninstalled">Not uninstalled: %1$s</string>
+    <string name="u_apk_missing" formatted="false">APK not found</string>
+    <string name="d_cancel" formatted="false">Cancel</string>
+    <string name="g_lang" formatted="false">Language</string>
+    <string name="g_theme" formatted="false">Theme</string>
+    <string name="g_uninstall" formatted="false">Uninstall</string>
+    <string name="g_upd_log" formatted="false">Updates and logs</string>
+    <string name="n_download" formatted="false">Download</string>
+    <string name="n_later" formatted="false">Later</string>
+    <string name="n_setting" formatted="false">On the data connection: ask first</string>
+    <string name="n_text">You are on the car\'s data connection, which has only a few MB. Download %1$s MB anyway?</string>
+    <string name="n_title_app">MG4 ADB update %1$s</string>
+    <string name="s_auto" formatted="false">Automatic</string>
+    <string name="s_check_btn" formatted="false">Check</string>
+    <string name="s_dark" formatted="false">Dark</string>
+    <string name="s_install_btn" formatted="false">Install</string>
+    <string name="s_lang" formatted="false">Language</string>
+    <string name="s_lang_auto" formatted="false">Same as the car</string>
+    <string name="s_light" formatted="false">Light</string>
+    <string name="s_never_checked" formatted="false">Not checked yet</string>
+    <string name="s_theme" formatted="false">Theme</string>
+    <string name="s_theme_sub" formatted="false">Automatic: like the MG4 launcher</string>
+    <string name="s_up_to_date" formatted="false">Up to date</string>
+    <string name="s_version">MG4 ADB %1$s</string>
+    <string name="s_uninstall" formatted="false">Uninstall MG4 ADB</string>
+    <string name="s_uninstall_btn" formatted="false">Uninstall</string>
+    <string name="u_available">Available: %1$s</string>
+    <string name="u_bad_file" formatted="false">the downloaded file is not the right one</string>
+    <string name="u_bad_sign" formatted="false">different signature: not installed</string>
+    <string name="u_check_failed">Check failed: %1$s</string>
+    <string name="u_checking" formatted="false">Checking…</string>
+    <string name="u_download_pct">Downloading %1$d%%</string>
+    <string name="u_downloading" formatted="false">Downloading…</string>
+    <string name="u_failed">Failed: %1$s</string>
+    <string name="u_install_failed">Install failed: %1$s</string>
+    <string name="u_installing">Installing %1$s…</string>
+    <string name="u_latest">You have the latest version (%1$s)</string>
+    <string name="u_none" formatted="false">No version published</string>
+    <string name="u_not_app" formatted="false">not MG4 ADB</string>
+    <string name="u_paused_data">Paused on the data connection (%1$s of %2$s MB)</string>
+    <string name="u_updated" formatted="false">Updated</string>
+    <string name="u_wait_data">Data connection: waiting for your OK or Wi-Fi (%1$s MB)</string>
+</resources>

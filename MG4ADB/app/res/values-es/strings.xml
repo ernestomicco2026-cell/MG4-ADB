@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- generato da i18n.py: non modificare a mano -->
+<resources>
+    <string name="app_name" formatted="false">MG4 ADB</string>
+    <string name="perm_label" formatted="false">Controlar MG4 ADB</string>
+    <string name="perm_desc" formatted="false">Encender y apagar el ADB del coche mediante MG4 ADB (solo apps MG4 firmadas)</string>
+    <string name="s_title" formatted="false">Ajustes</string>
+    <string name="m_reading" formatted="false">Leyendo el estado…</string>
+    <string name="m_on" formatted="false">Encendido</string>
+    <string name="m_off" formatted="false">Apagado</string>
+    <string name="m_checking" formatted="false">Comando enviado, compruebo el estado…</string>
+    <string name="m_usb_title" formatted="false">ADB por USB</string>
+    <string name="m_wifi_title" formatted="false">ADB por Wi-Fi</string>
+    <string name="m_usb_how" formatted="false">Conecta el ordenador al puerto USB-C del coche con un cable de datos.</string>
+    <string name="m_usb_carplay" formatted="false">Con el ADB por USB encendido, CarPlay y Android Auto por cable pueden no funcionar: apágalo al terminar.</string>
+    <string name="m_connect">En el ordenador: %1$s</string>
+    <string name="m_no_ip" formatted="false">Sin red Wi-Fi: conecta el coche a una red Wi-Fi o activa su punto de acceso</string>
+    <string name="m_hotspot" formatted="false">punto de acceso del coche</string>
+    <string name="m_port" formatted="false">Puerto</string>
+    <string name="m_port_reset">Volver a %1$d</string>
+    <string name="m_port_locked" formatted="false">Apaga primero el ADB por Wi-Fi para cambiar el puerto</string>
+    <string name="m_wifi_rule" formatted="false">Solo se enciende con la palanca en P</string>
+    <string name="m_gear_p" formatted="false">palanca en P</string>
+    <string name="m_gear_not_p" formatted="false">palanca fuera de P</string>
+    <string name="m_gear_unknown" formatted="false">palanca no leída</string>
+    <string name="m_gear_reading" formatted="false">leyendo la palanca…</string>
+    <string name="m_warning" formatted="false">Cualquiera en la misma red Wi-Fi del coche puede entrar en el infoentretenimiento: usa el ADB por Wi-Fi solo en redes de confianza y apágalo al terminar.</string>
+    <string name="m_none_available" formatted="false">En este software el ADB no se puede controlar desde una app</string>
+    <string name="m_none_available_sub" formatted="false">La comprobación en Ajustes → Sistema dice qué falta</string>
+    <string name="d_turn_on" formatted="false">Encender</string>
+    <string name="d_usb_title" formatted="false">¿Encender el ADB por USB?</string>
+    <string name="d_usb_text" formatted="false">El puerto USB-C pasa al ordenador: mientras siga encendido, CarPlay y Android Auto por cable pueden no funcionar. El ordenador se confirma en la pantalla la primera vez.</string>
+    <string name="d_wifi_title" formatted="false">¿Encender el ADB por Wi-Fi?</string>
+    <string name="d_wifi_text" formatted="false">Cualquiera en la misma red Wi-Fi puede entrar en el infoentretenimiento: úsalo solo en redes de confianza. Sigue encendido hasta que lo apagues, también tras un reinicio.</string>
+    <string name="e_busy" formatted="false">Hay otro comando en curso, espera un momento</string>
+    <string name="e_error">Error: %1$s</string>
+    <string name="e_refused">El sistema rechazó el comando (%1$s)</string>
+    <string name="e_not_park" formatted="false">Pon la palanca en P</string>
+    <string name="e_gear_unknown" formatted="false">No consigo leer la palanca: el ADB por Wi-Fi sigue apagado</string>
+    <string name="e_bad_port" formatted="false">Puerto no válido</string>
+    <string name="e_usb_unavailable" formatted="false">ADB por USB no disponible en este software</string>
+    <string name="e_wifi_unavailable" formatted="false">ADB por Wi-Fi no disponible en este software</string>
+    <string name="e_usb_on_ok" formatted="false">ADB por USB encendido y verificado</string>
+    <string name="e_usb_off_ok" formatted="false">ADB por USB apagado, puerto USB como antes</string>
+    <string name="e_usb_already_on" formatted="false">El ADB por USB ya estaba encendido</string>
+    <string name="e_usb_already_off" formatted="false">El ADB por USB ya estaba apagado</string>
+    <string name="e_usb_not_changed" formatted="false">Comando enviado pero el estado no cambió: mira el registro</string>
+    <string name="e_wifi_on_ok">ADB por Wi-Fi encendido en el puerto %1$d</string>
+    <string name="e_wifi_already_on">El ADB por Wi-Fi ya estaba encendido en el puerto %1$d</string>
+    <string name="e_wifi_off_ok" formatted="false">ADB por Wi-Fi apagado</string>
+    <string name="e_wifi_already_off" formatted="false">El ADB por Wi-Fi ya estaba apagado</string>
+    <string name="e_wifi_not_changed" formatted="false">Comando enviado pero adbd no escucha en el puerto: mira el registro</string>
+    <string name="e_wifi_external">Sigue encendido: el puerto %1$s se fijó desde fuera y solo se quita reiniciando el infoentretenimiento</string>
+    <string name="e_all_off_ok" formatted="false">ADB apagado, todo como al principio</string>
+    <string name="e_all_off_partial" formatted="false">No todo se apagó: mira el registro</string>
+    <string name="k_title" formatted="false">¿Permitir la depuración desde este ordenador?</string>
+    <string name="k_text" formatted="false">Un ordenador conectado quiere usar ADB. Permítelo solo si es el tuyo: comprueba que la huella coincide con la de tu ordenador.</string>
+    <string name="k_fingerprint" formatted="false">Huella de la clave RSA del ordenador:</string>
+    <string name="k_deny" formatted="false">Rechazar</string>
+    <string name="k_once" formatted="false">Solo esta vez</string>
+    <string name="k_always" formatted="false">Permitir siempre</string>
+    <string name="k_allowed" formatted="false">Ordenador permitido</string>
+    <string name="k_denied" formatted="false">Ordenador rechazado</string>
+    <string name="s_sec_look" formatted="false">Aspecto e idioma</string>
+    <string name="s_sec_look_sub" formatted="false">Tema día/noche e idioma</string>
+    <string name="s_sec_system" formatted="false">Sistema</string>
+    <string name="s_sec_system_sub" formatted="false">Actualizaciones, registros, controles</string>
+    <string name="n_setting_sub" formatted="false">Con Wi-Fi las actualizaciones se descargan e instalan solas</string>
+    <string name="s_log" formatted="false">Envío de registros</string>
+    <string name="s_log_sub" formatted="false">Nunca la dirección IP ni el nombre de la red</string>
+    <string name="s_log_last">Último envío: %1$s</string>
+    <string name="s_send_now" formatted="false">Enviar ahora</string>
+    <string name="s_sending" formatted="false">Enviando el registro…</string>
+    <string name="s_sent" formatted="false">Registro enviado</string>
+    <string name="s_not_sent">Registro no enviado: %1$s</string>
+    <string name="g_checks" formatted="false">Controles</string>
+    <string name="s_check" formatted="false">Comprobación de funciones</string>
+    <string name="s_check_never" formatted="false">Solo lecturas, no enciende nada</string>
+    <string name="s_check_last">Último: %1$s</string>
+    <string name="s_check_running" formatted="false">Comprobación en curso…</string>
+    <string name="s_check_btn_run" formatted="false">Ejecutar</string>
+    <string name="s_check_done">Comprobación terminada: %1$s</string>
+    <string name="s_keys" formatted="false">Ordenadores permitidos</string>
+    <string name="s_keys_sub" formatted="false">Olvidarlos todos: la próxima vez cada ordenador se confirma de nuevo</string>
+    <string name="s_keys_btn" formatted="false">Olvidar</string>
+    <string name="s_keys_done" formatted="false">Ordenadores permitidos olvidados</string>
+    <string name="s_keys_failed">No se pudo: %1$s</string>
+    <string name="d_keys_title" formatted="false">¿Olvidar los ordenadores permitidos?</string>
+    <string name="d_keys_text" formatted="false">Cada ordenador tendrá que confirmarse de nuevo en la pantalla del coche.</string>
+    <string name="s_uninstall_sub" formatted="false">Primero apaga el ADB por USB y Wi-Fi y deja todo como al principio</string>
+    <string name="d_uninstall_title" formatted="false">¿Desinstalar MG4 ADB?</string>
+    <string name="d_uninstall_text" formatted="false">Primero apago el ADB por USB y Wi-Fi, dejo el puerto USB como estaba y olvido los ordenadores permitidos. Si el apagado no se confirma, la app sigue instalada.</string>
+    <string name="u_turning_off" formatted="false">Apagando todo antes de desinstalar…</string>
+    <string name="u_not_uninstalled">No desinstalada: %1$s</string>
+    <string name="u_apk_missing" formatted="false">APK no encontrado</string>
+    <string name="d_cancel" formatted="false">Cancelar</string>
+    <string name="g_lang" formatted="false">Idioma</string>
+    <string name="g_theme" formatted="false">Tema</string>
+    <string name="g_uninstall" formatted="false">Desinstalar</string>
+    <string name="g_upd_log" formatted="false">Actualizaciones y registros</string>
+    <string name="n_download" formatted="false">Descargar</string>
+    <string name="n_later" formatted="false">Más tarde</string>
+    <string name="n_setting" formatted="false">Con la conexión de datos: preguntar antes</string>
+    <string name="n_text">Estás con la conexión de datos del coche, que tiene pocos MB. ¿Descargo igualmente %1$s MB?</string>
+    <string name="n_title_app">Actualización de MG4 ADB %1$s</string>
+    <string name="s_auto" formatted="false">Automático</string>
+    <string name="s_check_btn" formatted="false">Comprobar</string>
+    <string name="s_dark" formatted="false">Oscuro</string>
+    <string name="s_install_btn" formatted="false">Instalar</string>
+    <string name="s_lang" formatted="false">Idioma</string>
+    <string name="s_lang_auto" formatted="false">Como el coche</string>
+    <string name="s_light" formatted="false">Claro</string>
+    <string name="s_never_checked" formatted="false">Aún no comprobado</string>
+    <string name="s_theme" formatted="false">Tema</string>
+    <string name="s_theme_sub" formatted="false">Automático: como el launcher MG4</string>
+    <string name="s_up_to_date" formatted="false">Versión actualizada</string>
+    <string name="s_version">MG4 ADB %1$s</string>
+    <string name="s_uninstall" formatted="false">Desinstalar MG4 ADB</string>
+    <string name="s_uninstall_btn" formatted="false">Desinstalar</string>
+    <string name="u_available">Disponible: %1$s</string>
+    <string name="u_bad_file" formatted="false">el archivo descargado no es el correcto</string>
+    <string name="u_bad_sign" formatted="false">firma distinta: no instalado</string>
+    <string name="u_check_failed">Búsqueda fallida: %1$s</string>
+    <string name="u_checking" formatted="false">Buscando…</string>
+    <string name="u_download_pct">Descargando %1$d%%</string>
+    <string name="u_downloading" formatted="false">Descargando…</string>
+    <string name="u_failed">Fallido: %1$s</string>
+    <string name="u_install_failed">Instalación fallida: %1$s</string>
+    <string name="u_installing">Instalando %1$s…</string>
+    <string name="u_latest">Tienes la última versión (%1$s)</string>
+    <string name="u_none" formatted="false">Ninguna versión publicada</string>
+    <string name="u_not_app" formatted="false">no es MG4 ADB</string>
+    <string name="u_paused_data">En pausa con la conexión de datos (%1$s de %2$s MB)</string>
+    <string name="u_updated" formatted="false">Actualizada</string>
+    <string name="u_wait_data">Conexión de datos: espero el OK o el Wi-Fi (%1$s MB)</string>
+</resources>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- generato da i18n.py: non modificare a mano -->
+<resources>
+    <string name="app_name" formatted="false">MG4 ADB</string>
+    <string name="perm_label" formatted="false">MG4 ADB\'yi kontrol et</string>
+    <string name="perm_desc" formatted="false">Aracın ADB\'sini MG4 ADB üzerinden açıp kapatma (yalnızca imzalı MG4 uygulamaları)</string>
+    <string name="s_title" formatted="false">Ayarlar</string>
+    <string name="m_reading" formatted="false">Durum okunuyor…</string>
+    <string name="m_on" formatted="false">Açık</string>
+    <string name="m_off" formatted="false">Kapalı</string>
+    <string name="m_checking" formatted="false">Komut gönderildi, durum kontrol ediliyor…</string>
+    <string name="m_usb_title" formatted="false">USB üzerinden ADB</string>
+    <string name="m_wifi_title" formatted="false">Wi-Fi üzerinden ADB</string>
+    <string name="m_usb_how" formatted="false">Bilgisayarı bir veri kablosuyla aracın USB-C girişine bağla.</string>
+    <string name="m_usb_carplay" formatted="false">USB üzerinden ADB açıkken kablolu CarPlay ve Android Auto çalışmayabilir: işin bitince kapat.</string>
+    <string name="m_connect">Bilgisayarda: %1$s</string>
+    <string name="m_no_ip" formatted="false">Wi-Fi ağı yok: aracı bir Wi-Fi ağına bağla ya da hotspot\'unu aç</string>
+    <string name="m_hotspot" formatted="false">araç hotspot\'u</string>
+    <string name="m_port" formatted="false">Port</string>
+    <string name="m_port_reset">%1$d\'e dön</string>
+    <string name="m_port_locked" formatted="false">Portu değiştirmek için önce Wi-Fi üzerinden ADB\'yi kapat</string>
+    <string name="m_wifi_rule" formatted="false">Yalnızca vites P\'deyken açılır</string>
+    <string name="m_gear_p" formatted="false">vites P\'de</string>
+    <string name="m_gear_not_p" formatted="false">vites P\'de değil</string>
+    <string name="m_gear_unknown" formatted="false">vites okunamadı</string>
+    <string name="m_gear_reading" formatted="false">vites okunuyor…</string>
+    <string name="m_warning" formatted="false">Aracın Wi-Fi ağındaki herkes multimedya sistemine girebilir: Wi-Fi üzerinden ADB\'yi yalnızca güvendiğin ağlarda kullan ve işin bitince kapat.</string>
+    <string name="m_none_available" formatted="false">Bu yazılımda ADB bir uygulamayla kontrol edilemiyor</string>
+    <string name="m_none_available_sub" formatted="false">Ayarlar → Sistem\'deki kontrol neyin eksik olduğunu söyler</string>
+    <string name="d_turn_on" formatted="false">Aç</string>
+    <string name="d_usb_title" formatted="false">USB üzerinden ADB açılsın mı?</string>
+    <string name="d_usb_text" formatted="false">USB-C girişi bilgisayara geçer: açık kaldığı sürece kablolu CarPlay ve Android Auto çalışmayabilir. Bilgisayar ilk seferde ekranda onaylanır.</string>
+    <string name="d_wifi_title" formatted="false">Wi-Fi üzerinden ADB açılsın mı?</string>
+    <string name="d_wifi_text" formatted="false">Aynı Wi-Fi ağındaki herkes multimedya sistemine girebilir: yalnızca güvendiğin ağlarda kullan. Sen kapatana kadar, yeniden başlatmadan sonra da açık kalır.</string>
+    <string name="e_busy" formatted="false">Başka bir komut çalışıyor, biraz bekle</string>
+    <string name="e_error">Hata: %1$s</string>
+    <string name="e_refused">Sistem komutu reddetti (%1$s)</string>
+    <string name="e_not_park" formatted="false">Vitesi P\'ye al</string>
+    <string name="e_gear_unknown" formatted="false">Vites okunamıyor: Wi-Fi üzerinden ADB kapalı kalıyor</string>
+    <string name="e_bad_port" formatted="false">Geçersiz port</string>
+    <string name="e_usb_unavailable" formatted="false">Bu yazılımda USB üzerinden ADB yok</string>
+    <string name="e_wifi_unavailable" formatted="false">Bu yazılımda Wi-Fi üzerinden ADB yok</string>
+    <string name="e_usb_on_ok" formatted="false">USB üzerinden ADB açık ve doğrulandı</string>
+    <string name="e_usb_off_ok" formatted="false">USB üzerinden ADB kapalı, USB girişi eskisi gibi</string>
+    <string name="e_usb_already_on" formatted="false">USB üzerinden ADB zaten açıktı</string>
+    <string name="e_usb_already_off" formatted="false">USB üzerinden ADB zaten kapalıydı</string>
+    <string name="e_usb_not_changed" formatted="false">Komut gönderildi ama durum değişmedi: günlüğe bak</string>
+    <string name="e_wifi_on_ok">Wi-Fi üzerinden ADB %1$d portunda açık</string>
+    <string name="e_wifi_already_on">Wi-Fi üzerinden ADB zaten %1$d portunda açıktı</string>
+    <string name="e_wifi_off_ok" formatted="false">Wi-Fi üzerinden ADB kapalı</string>
+    <string name="e_wifi_already_off" formatted="false">Wi-Fi üzerinden ADB zaten kapalıydı</string>
+    <string name="e_wifi_not_changed" formatted="false">Komut gönderildi ama adbd portta dinlemiyor: günlüğe bak</string>
+    <string name="e_wifi_external">Açık kalıyor: %1$s portu dışarıdan ayarlandı, yalnızca multimedya sistemi yeniden başlatılınca kalkar</string>
+    <string name="e_all_off_ok" formatted="false">ADB kapalı, her şey başlangıçtaki gibi</string>
+    <string name="e_all_off_partial" formatted="false">Her şey kapanmadı: günlüğe bak</string>
+    <string name="k_title" formatted="false">Bu bilgisayardan hata ayıklamaya izin verilsin mi?</string>
+    <string name="k_text" formatted="false">Bağlı bir bilgisayar ADB kullanmak istiyor. Yalnızca seninse izin ver: parmak izinin bilgisayarınla aynı olduğunu kontrol et.</string>
+    <string name="k_fingerprint" formatted="false">Bilgisayarın RSA anahtarı parmak izi:</string>
+    <string name="k_deny" formatted="false">Reddet</string>
+    <string name="k_once" formatted="false">Yalnızca bu sefer</string>
+    <string name="k_always" formatted="false">Her zaman izin ver</string>
+    <string name="k_allowed" formatted="false">Bilgisayara izin verildi</string>
+    <string name="k_denied" formatted="false">Bilgisayar reddedildi</string>
+    <string name="s_sec_look" formatted="false">Görünüm ve dil</string>
+    <string name="s_sec_look_sub" formatted="false">Gündüz/gece teması ve dil</string>
+    <string name="s_sec_system" formatted="false">Sistem</string>
+    <string name="s_sec_system_sub" formatted="false">Güncellemeler, günlükler, kontroller</string>
+    <string name="n_setting_sub" formatted="false">Wi-Fi\'de güncellemeler kendiliğinden iner ve kurulur</string>
+    <string name="s_log" formatted="false">Günlük gönderimi</string>
+    <string name="s_log_sub" formatted="false">IP adresi ve ağ adı asla gönderilmez</string>
+    <string name="s_log_last">Son gönderim: %1$s</string>
+    <string name="s_send_now" formatted="false">Şimdi gönder</string>
+    <string name="s_sending" formatted="false">Günlük gönderiliyor…</string>
+    <string name="s_sent" formatted="false">Günlük gönderildi</string>
+    <string name="s_not_sent">Günlük gönderilmedi: %1$s</string>
+    <string name="g_checks" formatted="false">Kontroller</string>
+    <string name="s_check" formatted="false">İşlev kontrolü</string>
+    <string name="s_check_never" formatted="false">Yalnızca okur, hiçbir şeyi açmaz</string>
+    <string name="s_check_last">Son: %1$s</string>
+    <string name="s_check_running" formatted="false">Kontrol sürüyor…</string>
+    <string name="s_check_btn_run" formatted="false">Çalıştır</string>
+    <string name="s_check_done">Kontrol bitti: %1$s</string>
+    <string name="s_keys" formatted="false">İzinli bilgisayarlar</string>
+    <string name="s_keys_sub" formatted="false">Hepsini unut: bir dahaki sefere her bilgisayar yeniden onaylanır</string>
+    <string name="s_keys_btn" formatted="false">Unut</string>
+    <string name="s_keys_done" formatted="false">İzinli bilgisayarlar unutuldu</string>
+    <string name="s_keys_failed">Başarısız: %1$s</string>
+    <string name="d_keys_title" formatted="false">İzinli bilgisayarlar unutulsun mu?</string>
+    <string name="d_keys_text" formatted="false">Her bilgisayarın araç ekranında yeniden onaylanması gerekecek.</string>
+    <string name="s_uninstall_sub" formatted="false">Önce USB ve Wi-Fi üzerinden ADB\'yi kapatır ve her şeyi eski haline getirir</string>
+    <string name="d_uninstall_title" formatted="false">MG4 ADB kaldırılsın mı?</string>
+    <string name="d_uninstall_text" formatted="false">Önce USB ve Wi-Fi üzerinden ADB\'yi kapatır, USB girişini eski haline getirir ve izinli bilgisayarları unuturum. Kapatma doğrulanmazsa uygulama kurulu kalır.</string>
+    <string name="u_turning_off" formatted="false">Kaldırmadan önce her şey kapatılıyor…</string>
+    <string name="u_not_uninstalled">Kaldırılmadı: %1$s</string>
+    <string name="u_apk_missing" formatted="false">APK bulunamadı</string>
+    <string name="d_cancel" formatted="false">İptal</string>
+    <string name="g_lang" formatted="false">Dil</string>
+    <string name="g_theme" formatted="false">Tema</string>
+    <string name="g_uninstall" formatted="false">Kaldır</string>
+    <string name="g_upd_log" formatted="false">Güncellemeler ve kayıtlar</string>
+    <string name="n_download" formatted="false">İndir</string>
+    <string name="n_later" formatted="false">Sonra</string>
+    <string name="n_setting" formatted="false">Veri bağlantısında: önce sor</string>
+    <string name="n_text">Aracın az MB\'lık veri bağlantısındasın. Yine de %1$s MB indireyim mi?</string>
+    <string name="n_title_app">MG4 ADB güncellemesi %1$s</string>
+    <string name="s_auto" formatted="false">Otomatik</string>
+    <string name="s_check_btn" formatted="false">Kontrol et</string>
+    <string name="s_dark" formatted="false">Koyu</string>
+    <string name="s_install_btn" formatted="false">Yükle</string>
+    <string name="s_lang" formatted="false">Dil</string>
+    <string name="s_lang_auto" formatted="false">Araçla aynı</string>
+    <string name="s_light" formatted="false">Açık</string>
+    <string name="s_never_checked" formatted="false">Henüz kontrol edilmedi</string>
+    <string name="s_theme" formatted="false">Tema</string>
+    <string name="s_theme_sub" formatted="false">Otomatik: MG4 launcher gibi</string>
+    <string name="s_up_to_date" formatted="false">Güncel sürüm</string>
+    <string name="s_version">MG4 ADB %1$s</string>
+    <string name="s_uninstall" formatted="false">MG4 ADB\'yi kaldır</string>
+    <string name="s_uninstall_btn" formatted="false">Kaldır</string>
+    <string name="u_available">Mevcut: %1$s</string>
+    <string name="u_bad_file" formatted="false">indirilen dosya doğru değil</string>
+    <string name="u_bad_sign" formatted="false">farklı imza: yüklenmedi</string>
+    <string name="u_check_failed">Denetim başarısız: %1$s</string>
+    <string name="u_checking" formatted="false">Denetleniyor…</string>
+    <string name="u_download_pct">İndiriliyor %%%1$d</string>
+    <string name="u_downloading" formatted="false">İndiriliyor…</string>
+    <string name="u_failed">Başarısız: %1$s</string>
+    <string name="u_install_failed">Yükleme başarısız: %1$s</string>
+    <string name="u_installing">%1$s yükleniyor…</string>
+    <string name="u_latest">En son sürüm sende (%1$s)</string>
+    <string name="u_none" formatted="false">Yayımlanmış sürüm yok</string>
+    <string name="u_not_app" formatted="false">MG4 ADB değil</string>
+    <string name="u_paused_data">Veri bağlantısında duraklatıldı (%1$s / %2$s MB)</string>
+    <string name="u_updated" formatted="false">Güncellendi</string>
+    <string name="u_wait_data">Veri bağlantısı: onay ya da Wi-Fi bekleniyor (%1$s MB)</string>
+</resources>

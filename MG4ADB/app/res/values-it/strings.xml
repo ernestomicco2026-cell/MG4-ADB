@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- generato da i18n.py: non modificare a mano -->
+<resources>
+    <string name="app_name" formatted="false">MG4 ADB</string>
+    <string name="perm_label" formatted="false">Comandare MG4 ADB</string>
+    <string name="perm_desc" formatted="false">Accendere e spegnere l\'ADB dell\'auto tramite MG4 ADB (solo app MG4 firmate)</string>
+    <string name="s_title" formatted="false">Impostazioni</string>
+    <string name="m_reading" formatted="false">Leggo lo stato…</string>
+    <string name="m_on" formatted="false">Acceso</string>
+    <string name="m_off" formatted="false">Spento</string>
+    <string name="m_checking" formatted="false">Comando inviato, controllo lo stato…</string>
+    <string name="m_usb_title" formatted="false">ADB via USB</string>
+    <string name="m_wifi_title" formatted="false">ADB via Wi-Fi</string>
+    <string name="m_usb_how" formatted="false">Collega il computer alla porta USB-C dell\'auto con un cavo dati.</string>
+    <string name="m_usb_carplay" formatted="false">Con l\'ADB via USB acceso, CarPlay e Android Auto con il cavo possono non funzionare: spegnilo quando hai finito.</string>
+    <string name="m_connect">Sul computer: %1$s</string>
+    <string name="m_no_ip" formatted="false">Nessuna rete Wi-Fi: collega l\'auto a una rete Wi-Fi o accendi il suo hotspot</string>
+    <string name="m_hotspot" formatted="false">hotspot dell\'auto</string>
+    <string name="m_port" formatted="false">Porta</string>
+    <string name="m_port_reset">Torna a %1$d</string>
+    <string name="m_port_locked" formatted="false">Per cambiare la porta spegni prima l\'ADB via Wi-Fi</string>
+    <string name="m_wifi_rule" formatted="false">Si accende solo con la leva in P</string>
+    <string name="m_gear_p" formatted="false">leva in P</string>
+    <string name="m_gear_not_p" formatted="false">leva non in P</string>
+    <string name="m_gear_unknown" formatted="false">leva non letta</string>
+    <string name="m_gear_reading" formatted="false">leggo la leva…</string>
+    <string name="m_warning" formatted="false">Chi è sulla stessa rete Wi-Fi dell\'auto può entrare nell\'infotainment: usa l\'ADB via Wi-Fi solo su reti di fiducia e spegnilo quando hai finito.</string>
+    <string name="m_none_available" formatted="false">Su questo software l\'ADB non si può comandare da un\'app</string>
+    <string name="m_none_available_sub" formatted="false">Il controllo funzioni in Impostazioni → Sistema dice cosa manca</string>
+    <string name="d_turn_on" formatted="false">Accendi</string>
+    <string name="d_usb_title" formatted="false">Accendere l\'ADB via USB?</string>
+    <string name="d_usb_text" formatted="false">La porta USB-C passa al computer: finché resta acceso CarPlay e Android Auto con il cavo possono non funzionare. Il computer va confermato sullo schermo la prima volta.</string>
+    <string name="d_wifi_title" formatted="false">Accendere l\'ADB via Wi-Fi?</string>
+    <string name="d_wifi_text" formatted="false">Chi è sulla stessa rete Wi-Fi può entrare nell\'infotainment: usalo solo su reti di fiducia. Resta acceso finché non lo spegni tu, anche dopo un riavvio.</string>
+    <string name="e_busy" formatted="false">Un altro comando è in corso, aspetta un attimo</string>
+    <string name="e_error">Errore: %1$s</string>
+    <string name="e_refused">Il sistema ha rifiutato il comando (%1$s)</string>
+    <string name="e_not_park" formatted="false">Metti la leva in P</string>
+    <string name="e_gear_unknown" formatted="false">Non riesco a leggere la leva: l\'ADB via Wi-Fi resta spento</string>
+    <string name="e_bad_port" formatted="false">Porta non valida</string>
+    <string name="e_usb_unavailable" formatted="false">ADB via USB non disponibile su questo software</string>
+    <string name="e_wifi_unavailable" formatted="false">ADB via Wi-Fi non disponibile su questo software</string>
+    <string name="e_usb_on_ok" formatted="false">ADB via USB acceso e verificato</string>
+    <string name="e_usb_off_ok" formatted="false">ADB via USB spento, porta USB come prima</string>
+    <string name="e_usb_already_on" formatted="false">ADB via USB era già acceso</string>
+    <string name="e_usb_already_off" formatted="false">ADB via USB era già spento</string>
+    <string name="e_usb_not_changed" formatted="false">Comando inviato ma lo stato non è cambiato: guarda il log</string>
+    <string name="e_wifi_on_ok">ADB via Wi-Fi acceso sulla porta %1$d</string>
+    <string name="e_wifi_already_on">ADB via Wi-Fi era già acceso sulla porta %1$d</string>
+    <string name="e_wifi_off_ok" formatted="false">ADB via Wi-Fi spento</string>
+    <string name="e_wifi_already_off" formatted="false">ADB via Wi-Fi era già spento</string>
+    <string name="e_wifi_not_changed" formatted="false">Comando inviato ma adbd non risponde sulla porta: guarda il log</string>
+    <string name="e_wifi_external">Resta acceso: la porta %1$s è stata impostata da fuori e si toglie solo riavviando l\'infotainment</string>
+    <string name="e_all_off_ok" formatted="false">ADB spento, tutto come in origine</string>
+    <string name="e_all_off_partial" formatted="false">Non tutto si è spento: guarda il log</string>
+    <string name="k_title" formatted="false">Consentire il debug da questo computer?</string>
+    <string name="k_text" formatted="false">Un computer collegato chiede di usare l\'ADB. Consenti solo se è il tuo: controlla che l\'impronta sia uguale a quella del tuo computer.</string>
+    <string name="k_fingerprint" formatted="false">Impronta della chiave RSA del computer:</string>
+    <string name="k_deny" formatted="false">Rifiuta</string>
+    <string name="k_once" formatted="false">Solo questa volta</string>
+    <string name="k_always" formatted="false">Consenti sempre</string>
+    <string name="k_allowed" formatted="false">Computer consentito</string>
+    <string name="k_denied" formatted="false">Computer rifiutato</string>
+    <string name="s_sec_look" formatted="false">Aspetto e lingua</string>
+    <string name="s_sec_look_sub" formatted="false">Tema giorno/notte e lingua dell\'app</string>
+    <string name="s_sec_system" formatted="false">Sistema</string>
+    <string name="s_sec_system_sub" formatted="false">Aggiornamenti, log, controlli, Disinstalla</string>
+    <string name="n_setting_sub" formatted="false">In Wi-Fi gli aggiornamenti si scaricano e si installano da soli</string>
+    <string name="s_log" formatted="false">Invio log</string>
+    <string name="s_log_sub" formatted="false">Mai l\'indirizzo IP né il nome della rete</string>
+    <string name="s_log_last">Ultimo invio: %1$s</string>
+    <string name="s_send_now" formatted="false">Invia ora</string>
+    <string name="s_sending" formatted="false">Invio del log…</string>
+    <string name="s_sent" formatted="false">Log inviato</string>
+    <string name="s_not_sent">Log non inviato: %1$s</string>
+    <string name="g_checks" formatted="false">Controlli</string>
+    <string name="s_check" formatted="false">Controllo funzioni</string>
+    <string name="s_check_never" formatted="false">Solo letture, non accende niente</string>
+    <string name="s_check_last">Ultimo: %1$s</string>
+    <string name="s_check_running" formatted="false">Controllo in corso…</string>
+    <string name="s_check_btn_run" formatted="false">Esegui</string>
+    <string name="s_check_done">Controllo finito: %1$s</string>
+    <string name="s_keys" formatted="false">Computer autorizzati</string>
+    <string name="s_keys_sub" formatted="false">Dimenticali tutti: la prossima volta ogni computer va confermato di nuovo</string>
+    <string name="s_keys_btn" formatted="false">Dimentica</string>
+    <string name="s_keys_done" formatted="false">Computer autorizzati dimenticati</string>
+    <string name="s_keys_failed">Non riuscito: %1$s</string>
+    <string name="d_keys_title" formatted="false">Dimenticare i computer autorizzati?</string>
+    <string name="d_keys_text" formatted="false">Ogni computer dovrà essere confermato di nuovo sullo schermo dell\'auto.</string>
+    <string name="s_uninstall_sub" formatted="false">Prima spegne l\'ADB via USB e via Wi-Fi e rimette tutto come in origine</string>
+    <string name="d_uninstall_title" formatted="false">Disinstallare MG4 ADB?</string>
+    <string name="d_uninstall_text" formatted="false">Prima spengo l\'ADB via USB e via Wi-Fi, rimetto la porta USB com\'era e dimentico i computer autorizzati. Se lo spegnimento non è confermato, l\'app resta installata.</string>
+    <string name="u_turning_off" formatted="false">Spengo tutto prima di disinstallare…</string>
+    <string name="u_not_uninstalled">Non disinstallata: %1$s</string>
+    <string name="u_apk_missing" formatted="false">APK non trovato</string>
+    <string name="d_cancel" formatted="false">Annulla</string>
+    <string name="g_lang" formatted="false">Lingua</string>
+    <string name="g_theme" formatted="false">Tema</string>
+    <string name="g_uninstall" formatted="false">Disinstalla</string>
+    <string name="g_upd_log" formatted="false">Aggiornamenti e log</string>
+    <string name="n_download" formatted="false">Scarica</string>
+    <string name="n_later" formatted="false">Più tardi</string>
+    <string name="n_setting" formatted="false">Con la connessione dati: chiedi prima</string>
+    <string name="n_text">Sei collegato con la connessione dati dell\'auto, che ha pochi MB. Scarico lo stesso %1$s MB?</string>
+    <string name="n_title_app">Aggiornamento MG4 ADB %1$s</string>
+    <string name="s_auto" formatted="false">Automatico</string>
+    <string name="s_check_btn" formatted="false">Controlla</string>
+    <string name="s_dark" formatted="false">Scuro</string>
+    <string name="s_install_btn" formatted="false">Installa</string>
+    <string name="s_lang" formatted="false">Lingua</string>
+    <string name="s_lang_auto" formatted="false">Come l\'auto</string>
+    <string name="s_light" formatted="false">Chiaro</string>
+    <string name="s_never_checked" formatted="false">Non ancora controllato</string>
+    <string name="s_theme" formatted="false">Tema</string>
+    <string name="s_theme_sub" formatted="false">Automatico: come il launcher MG4</string>
+    <string name="s_up_to_date" formatted="false">Versione aggiornata</string>
+    <string name="s_version">MG4 ADB %1$s</string>
+    <string name="s_uninstall" formatted="false">Disinstalla MG4 ADB</string>
+    <string name="s_uninstall_btn" formatted="false">Disinstalla</string>
+    <string name="u_available">Disponibile la %1$s</string>
+    <string name="u_bad_file" formatted="false">il file scaricato non è quello giusto</string>
+    <string name="u_bad_sign" formatted="false">firma diversa: non installato</string>
+    <string name="u_check_failed">Controllo non riuscito: %1$s</string>
+    <string name="u_checking" formatted="false">Controllo…</string>
+    <string name="u_download_pct">Download %1$d%%</string>
+    <string name="u_downloading" formatted="false">Download…</string>
+    <string name="u_failed">Non riuscito: %1$s</string>
+    <string name="u_install_failed">Installazione non riuscita: %1$s</string>
+    <string name="u_installing">Installazione della %1$s…</string>
+    <string name="u_latest">Hai l\'ultima versione (%1$s)</string>
+    <string name="u_none" formatted="false">Nessuna versione pubblicata</string>
+    <string name="u_not_app" formatted="false">non è MG4 ADB</string>
+    <string name="u_paused_data">In pausa con la connessione dati (%1$s di %2$s MB)</string>
+    <string name="u_updated" formatted="false">Aggiornata</string>
+    <string name="u_wait_data">Connessione dati: aspetto l\'ok o il Wi-Fi (%1$s MB)</string>
+</resources>

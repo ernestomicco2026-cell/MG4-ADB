@@ -1,0 +1,158 @@
+package com.mg4.adb;
+
+import android.app.Service;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/**
+ * Servizio legato per il launcher MG4 (e per lo Store prima di disinstallare MG4 ADB). Protetto dal permesso di firma
+ * com.mg4.adb.permission.CONTROLLO: lo hanno solo le app firmate con la stessa chiave di piattaforma delle app MG4.
+ * Il controllo si fa due volte: android:permission sul servizio (bindService) e a ogni chiamata (enforceCallingPermission).
+ * <p>
+ * Protocollo (descritto in docs/API.md, compatibile con un file AIDL):
+ * <pre>
+ * interface IControllo {   // descrittore "com.mg4.adb.IControllo"
+ *     Bundle stato();                          // 1
+ *     Bundle usb(boolean acceso);              // 2
+ *     Bundle wifi(boolean acceso, int porta);  // 3  (porta 0 = quella scelta nell'app)
+ *     Bundle spegniTutto();                    // 4
+ * }
+ * </pre>
+ * Le chiamate 2-4 aspettano la verifica dello stato (fino a circa 6 s): vanno fatte da un thread di lavoro.
+ * Con l'azione {@link #ACTION_RIPRISTINA} (solo dall'app stessa) rimette lo stato scelto dopo un riavvio o un aggiornamento.
+ */
+public final class AdbService extends Service {
+    static final String PERMISSION = "com.mg4.adb.permission.CONTROLLO";
+    static final String DESCRIPTOR = "com.mg4.adb.IControllo";
+    static final String ACTION = "com.mg4.adb.CONTROLLO";
+    static final String ACTION_RIPRISTINA = "com.mg4.adb.RIPRISTINA";
+    /** Solo dall'app stessa: resta avviato mentre l'ADB è acceso (ascolto della conferma del computer). */
+    static final String ACTION_ASCOLTA = "com.mg4.adb.ASCOLTA";
+    static final int T_STATO = IBinder.FIRST_CALL_TRANSACTION, T_USB = IBinder.FIRST_CALL_TRANSACTION + 1,
+            T_WIFI = IBinder.FIRST_CALL_TRANSACTION + 2, T_SPEGNI = IBinder.FIRST_CALL_TRANSACTION + 3;
+    private static final long RETRY_MS = 30_000;
+    private static final int MAX_TRIES = 10;
+    private volatile boolean restoring;
+
+    private final Binder binder = new Binder() {
+        @Override
+        protected boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
+            if (code == INTERFACE_TRANSACTION) {
+                reply.writeString(DESCRIPTOR);
+                return true;
+            }
+            if (code < T_STATO || code > T_SPEGNI) return super.onTransact(code, data, reply, flags);
+            data.enforceInterface(DESCRIPTOR);
+            if (checkCallingPermission(PERMISSION) != PackageManager.PERMISSION_GRANTED) {
+                Store.event(AdbService.this, "servizio: chiamata rifiutata (uid " + Binder.getCallingUid() + " senza permesso)");
+                throw new SecurityException("serve " + PERMISSION);
+            }
+            String who = caller();
+            Bundle out;
+            switch (code) {
+                case T_STATO:
+                    out = stato();
+                    break;
+                case T_USB: {
+                    boolean on = data.readInt() != 0;
+                    out = esito(Adb.get(AdbService.this).usbSync(on, who));
+                    break;
+                }
+                case T_WIFI: {
+                    boolean on = data.readInt() != 0;
+                    int port = data.readInt();
+                    if (port <= 0) port = Store.port(AdbService.this);
+                    else if (on) Store.setPort(AdbService.this, port);
+                    out = esito(Adb.get(AdbService.this).wifiSync(on, port, who));
+                    break;
+                }
+                default:
+                    out = esito(Adb.get(AdbService.this).allOffSync(who));
+                    break;
+            }
+            Chiavi.sync(AdbService.this);
+            reply.writeNoException();
+            reply.writeInt(1);
+            out.writeToParcel(reply, 0);
+            return true;
+        }
+    };
+
+    private String caller() {
+        String[] p = getPackageManager().getPackagesForUid(Binder.getCallingUid());
+        return "servizio " + (p == null || p.length == 0 ? "uid " + Binder.getCallingUid() : p[0]);
+    }
+
+    private Bundle stato() {
+        Adb a = Adb.get(this);
+        Adb.Stato s = a.read();
+        Bundle b = new Bundle();
+        b.putBoolean("usb", s.usbOn);
+        b.putBoolean("wifi", s.wifiOn);
+        b.putInt("porta", s.wifiOn ? s.wifiPort : Store.port(this));
+        b.putString("ip", s.ip == null ? "" : s.ip);
+        b.putBoolean("hotspot", s.hotspot);
+        b.putBoolean("usbDisponibile", a.usbAvailable());
+        b.putBoolean("wifiDisponibile", a.wifiAvailable());
+        b.putBoolean("occupato", a.busy());
+        b.putString("versione", BuildInfo.version(this));
+        return b;
+    }
+
+    private Bundle esito(Adb.Esito e) {
+        Bundle b = stato();
+        b.putString("esito", e.code);
+        b.putString("motivo", e.motivo);
+        b.putString("messaggio", e.screen());
+        return b;
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        L.init(this, Store.language(this));
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return binder;
+    }
+
+    /** Solo dall'app stessa (BootReceiver): rimette lo stato scelto, riprovando ogni 30 s finché la leva non è in P. */
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent == null || ACTION_ASCOLTA.equals(intent.getAction())) {
+            // ascolto della conferma del computer (anche dopo un riavvio del processo da parte del sistema)
+            new Thread(() -> {
+                Adb.Stato st = Adb.get(this).read();
+                if (st.usbOn || st.wifiOn) Chiavi.listen(this);
+                else {
+                    Chiavi.stop();
+                    stopSelf();
+                }
+            }, "mg4-adb-ascolto").start();
+            return START_STICKY;
+        }
+        if (!ACTION_RIPRISTINA.equals(intent.getAction()) || restoring) return START_NOT_STICKY;
+        restoring = true;
+        String why = intent.getStringExtra("perche");
+        new Thread(() -> {
+            try {
+                for (int i = 0; i < MAX_TRIES; i++) {
+                    if (Adb.get(this).reconcile(why == null ? "avvio" : why)) break;
+                    if (i == MAX_TRIES - 1) Store.event(this, "ripristino: il Wi-Fi resta spento finché la leva non è in P (riprovato " + MAX_TRIES + " volte)");
+                    else android.os.SystemClock.sleep(RETRY_MS);
+                }
+                Chiavi.sync(this);
+            } finally {
+                restoring = false;
+            }
+        }, "mg4-adb-ripristino").start();
+        return START_NOT_STICKY;
+    }
+}

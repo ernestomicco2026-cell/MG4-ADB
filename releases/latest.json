@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "apk": "releases/MG4ADB-0.1.0.apk",
+  "size": 160991,
+  "sha256": "9070f1d2fe9c4c8a6baaf331c98b64380cec82b7b37b757fba2553eea5d6418f",
+  "notes": "Prima versione (ALPHA): ADB via USB e via Wi-Fi con un interruttore, stato riletto dopo ogni comando, Wi-Fi solo con la leva in P, conferma del computer sullo schermo, servizio protetto per il launcher MG4."
+}

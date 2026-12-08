@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MG4 ADB: un'unica app per SWI68, SWI69, SWI132, SWI133 (e DBI68, famiglia SWI68) che accende e spegne l'ADB
+     dell'auto via USB e via Wi-Fi. Gira come utente di sistema (sharedUserId android.uid.system, firma di piattaforma):
+     solo così può scrivere le proprietà USB e riavviare adbd. Nessun comando all'auto: tocca solo ADB e USB.
+     Nessun componente esportato accende l'ADB senza l'utente: la schermata accende solo dopo un tocco e l'avviso, il
+     servizio per il launcher è protetto dal permesso di firma com.mg4.adb.permission.CONTROLLO. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.mg4.adb"
+    android:sharedUserId="android.uid.system">
+
+    <!-- solo le app firmate con la stessa chiave di piattaforma (le app MG4) possono comandare MG4 ADB -->
+    <permission
+        android:name="com.mg4.adb.permission.CONTROLLO"
+        android:label="@string/perm_label"
+        android:description="@string/perm_desc"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.mg4.adb.permission.CONTROLLO" />
+
+    <!-- Settings.Global adb_enabled -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- conferma del computer (IUsbManager.allowUsbDebugging) e lettura della richiesta dal registro di sistema -->
+    <uses-permission android:name="android.permission.MANAGE_USB" />
+    <uses-permission android:name="android.permission.READ_LOGS" />
+    <!-- indirizzo IP da mostrare, tipo di rete per gli aggiornamenti -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- tema giorno/notte (alba e tramonto), come le altre app MG4 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- aggiornamenti e Disinstalla dalle impostazioni -->
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.DELETE_PACKAGES" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_adb"
+        android:allowBackup="false"
+        android:hardwareAccelerated="true"
+        android:directBootAware="true"
+        android:theme="@style/Adb">
+
+        <activity
+            android:name=".AdbActivity"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.mg4.adb.schermata"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="uiMode|orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|locale|layoutDirection|density|fontScale"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- servizio per il launcher MG4 (docs/API.md): protetto dal permesso di firma -->
+        <service
+            android:name=".AdbService"
+            android:directBootAware="true"
+            android:exported="true"
+            android:permission="com.mg4.adb.permission.CONTROLLO">
+            <intent-filter>
+                <action android:name="com.mg4.adb.CONTROLLO" />
+            </intent-filter>
+        </service>
+
+        <!-- avvio e aggiornamento: rimette lo stato scelto dall'utente. Non esportato: lo raggiunge solo il sistema
+             (stesso uid di sistema), nessun'altra app -->
+        <receiver
+            android:name=".BootReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".Lavoro"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name=".ReteJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>

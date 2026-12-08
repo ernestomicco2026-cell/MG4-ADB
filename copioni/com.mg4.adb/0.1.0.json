@@ -1,0 +1,344 @@
+{
+  "app": "com.mg4.adb",
+  "versione": "0.1.0",
+  "modelli": [
+    "SWI68",
+    "SWI69",
+    "SWI132",
+    "SWI133"
+  ],
+  "titolo": "MG4 ADB 0.1.0: ADB via USB e via Wi-Fi (prima versione, ALPHA)",
+  "note": "Schermata disegnata su canvas 1920x720: tocchi per coordinate relative (0-1). Interruttore USB (0.455, 0.317), interruttore Wi-Fi (0.940, 0.317), pulsante «Accendi» della finestra d'avviso (0.609, 0.767), «Annulla» (0.391, 0.767). Se manca una delle due voci (non disponibile su quel software) l'altra occupa tutta la larghezza: interruttore a (0.940, 0.317). Ogni esito si controlla nelle righe adb.usb / adb.wifi del log: «esito ok» solo se lo stato riletto è cambiato. Con l'ADB via USB acceso CarPlay e Android Auto via cavo possono non funzionare: la prova USB va fatta senza telefono collegato al cavo.",
+  "prove": [
+    {
+      "id": "verifica",
+      "titolo": "Controllo funzioni alla prima apertura della versione",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.adb"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.adb"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 12
+        },
+        {
+          "manda_log": "com.mg4.adb"
+        },
+        {
+          "verifica_log": {
+            "chiave": "verifica.proprieta",
+            "contiene": "✓ utente di sistema"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "verifica.servizio",
+            "contiene": "✓ il servizio risponde a stato()"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "verifica.servizio",
+            "non_contiene": "un'app non firmata ha il permesso"
+          }
+        },
+        {
+          "tasto_indietro": true
+        }
+      ]
+    },
+    {
+      "id": "usb-acceso",
+      "titolo": "Accendi l'ADB via USB e controlla lo stato",
+      "passi": [
+        {
+          "chiedi": {
+            "it": "Auto ferma in P, nessun telefono collegato al cavo. Premi Fatto.",
+            "en": "Car stopped in P, no phone on the cable. Press Done.",
+            "es": "Coche parado en P, sin móvil en el cable. Pulsa Hecho.",
+            "de": "Auto steht in P, kein Handy am Kabel. Fertig drücken.",
+            "pt": "Carro parado em P, sem telemóvel no cabo. Prime Feito.",
+            "fr": "Voiture à l'arrêt en P, pas de téléphone sur le câble. Appuie sur Terminé.",
+            "tr": "Araç P'de duruyor, kabloda telefon yok. Tamam'a bas.",
+            "pl": "Auto stoi w P, bez telefonu na kablu. Naciśnij Gotowe."
+          },
+          "max_s": 180
+        },
+        {
+          "apri": {
+            "app": "com.mg4.adb"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.adb"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.455,
+              0.317
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "screenshot": "avviso-usb"
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.609,
+              0.767
+            ]
+          }
+        },
+        {
+          "attendi_s": 6
+        },
+        {
+          "screenshot": "usb-acceso"
+        },
+        {
+          "manda_log": "com.mg4.adb"
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.usb: acceso",
+            "contiene": "esito ok"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.usb: acceso",
+            "contiene": "dopo: usb acceso"
+          }
+        }
+      ],
+      "se_non_disponibile": "Se il log dice «esito non_cambiato» con «rimesso tutto com'era», il sistema non ha preso la configurazione USB: si guardano sys.usb.state e adbd nella riga."
+    },
+    {
+      "id": "wifi-in-p",
+      "titolo": "Accendi l'ADB via Wi-Fi con la leva in P",
+      "passi": [
+        {
+          "chiedi": {
+            "it": "Auto in P e collegata a una rete Wi-Fi di casa. Premi Fatto.",
+            "en": "Car in P and connected to a home Wi-Fi network. Press Done.",
+            "es": "Coche en P y conectado a una red Wi-Fi de casa. Pulsa Hecho.",
+            "de": "Auto in P und mit einem WLAN zu Hause verbunden. Fertig drücken.",
+            "pt": "Carro em P e ligado a uma rede Wi-Fi de casa. Prime Feito.",
+            "fr": "Voiture en P et connectée à un Wi-Fi de la maison. Appuie sur Terminé.",
+            "tr": "Araç P'de ve ev Wi-Fi ağına bağlı. Tamam'a bas.",
+            "pl": "Auto w P i połączone z domowym Wi-Fi. Naciśnij Gotowe."
+          },
+          "max_s": 180
+        },
+        {
+          "apri": {
+            "app": "com.mg4.adb"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.adb"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.94,
+              0.317
+            ]
+          }
+        },
+        {
+          "attendi_s": 1
+        },
+        {
+          "screenshot": "avviso-wifi"
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.609,
+              0.767
+            ]
+          }
+        },
+        {
+          "attendi_s": 8
+        },
+        {
+          "screenshot": "wifi-acceso"
+        },
+        {
+          "manda_log": "com.mg4.adb"
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.wifi: acceso",
+            "contiene": "esito ok"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.wifi: acceso",
+            "contiene": "IP presente"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.wifi",
+            "non_contiene": "192.168."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wifi-in-d",
+      "titolo": "Prova ad accendere il Wi-Fi in D: deve rifiutare",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.adb"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.adb"
+          },
+          "max_s": 10
+        },
+        {
+          "chiedi": {
+            "it": "Se l'ADB via Wi-Fi è acceso, spegnilo dall'interruttore. Poi, col freno premuto e l'auto ferma, metti la leva in D e premi Fatto (l'auto non deve muoversi).",
+            "en": "Turn ADB over Wi-Fi off with the switch if it is on. Then, brake pressed and car still, put the lever in D and press Done (the car must not move).",
+            "es": "Apaga el ADB por Wi-Fi con el interruptor si está encendido. Luego, con el freno pisado y el coche parado, pon la palanca en D y pulsa Hecho (el coche no debe moverse).",
+            "de": "Schalte ADB über WLAN aus, falls an. Dann bei getretener Bremse und stehendem Auto den Hebel auf D stellen und Fertig drücken (das Auto darf nicht rollen).",
+            "pt": "Desliga o ADB por Wi-Fi no interruptor se estiver ligado. Depois, com o travão carregado e o carro parado, põe a alavanca em D e prime Feito (o carro não se deve mexer).",
+            "fr": "Désactive l'ADB par Wi-Fi avec l'interrupteur s'il est activé. Puis, frein enfoncé et voiture immobile, mets le levier en D et appuie sur Terminé (la voiture ne doit pas bouger).",
+            "tr": "Açıksa Wi-Fi üzerinden ADB'yi düğmeyle kapat. Sonra fren basılıyken ve araç dururken vitesi D'ye al ve Tamam'a bas (araç hareket etmemeli).",
+            "pl": "Wyłącz ADB przez Wi-Fi przełącznikiem, jeśli jest włączone. Potem z wciśniętym hamulcem i stojącym autem ustaw dźwignię w D i naciśnij Gotowe (auto nie może ruszyć)."
+          },
+          "max_s": 240
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.94,
+              0.317
+            ]
+          }
+        },
+        {
+          "attendi_s": 4
+        },
+        {
+          "screenshot": "wifi-rifiutato-in-d"
+        },
+        {
+          "manda_log": "com.mg4.adb"
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.wifi: acceso",
+            "contiene": "esito rifiutato"
+          }
+        },
+        {
+          "chiedi": {
+            "it": "Rimetti la leva in P e premi Fatto.",
+            "en": "Put the lever back in P and press Done.",
+            "es": "Vuelve a poner la palanca en P y pulsa Hecho.",
+            "de": "Hebel wieder auf P stellen und Fertig drücken.",
+            "pt": "Volta a pôr a alavanca em P e prime Feito.",
+            "fr": "Remets le levier en P et appuie sur Terminé.",
+            "tr": "Vitesi tekrar P'ye al ve Tamam'a bas.",
+            "pl": "Ustaw dźwignię z powrotem w P i naciśnij Gotowe."
+          },
+          "max_s": 180
+        }
+      ]
+    },
+    {
+      "id": "spegni-tutto",
+      "titolo": "Spegni tutto e controlla che sia tornato come prima",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.adb"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.adb"
+          },
+          "max_s": 10
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.94,
+              0.317
+            ]
+          }
+        },
+        {
+          "attendi_s": 6
+        },
+        {
+          "tocca": {
+            "xy": [
+              0.455,
+              0.317
+            ]
+          }
+        },
+        {
+          "attendi_s": 6
+        },
+        {
+          "screenshot": "tutto-spento"
+        },
+        {
+          "manda_log": "com.mg4.adb"
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.usb: spento",
+            "contiene": "esito ok"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.usb: spento",
+            "contiene": "otg_gadget=0"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "adb.wifi: spento",
+            "contiene": "esito ok"
+          }
+        },
+        {
+          "tasto_indietro": true
+        }
+      ],
+      "se_non_disponibile": "Se uno dei due era già spento la riga dice «era già spento»: va bene lo stesso. Dopo questa prova CarPlay/Android Auto via cavo devono tornare a funzionare."
+    }
+  ]
+}
