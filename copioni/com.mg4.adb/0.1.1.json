@@ -1,0 +1,105 @@
+{
+  "app": "com.mg4.adb",
+  "versione": "0.1.1",
+  "modelli": [
+    "SWI68",
+    "SWI69",
+    "SWI132",
+    "SWI133"
+  ],
+  "titolo": "MG4 ADB 0.1.1: verifica del servizio per il launcher (correttiva)",
+  "note": "Correttiva: cambia solo il controllo di chi può chiamare il servizio. Le prove di USB e Wi-Fi restano quelle del copione 0.1.0 (valido anche per la 0.1.1). Coordinate come nella 0.1.0.",
+  "anche_copioni": [
+    "0.1.0"
+  ],
+  "prove": [
+    {
+      "id": "verifica-servizio",
+      "titolo": "Controllo funzioni: il servizio risponde da dentro e il launcher è ammesso",
+      "passi": [
+        {
+          "apri": {
+            "app": "com.mg4.adb"
+          }
+        },
+        {
+          "attendi_fino": {
+            "app_davanti": "com.mg4.adb"
+          },
+          "max_s": 10
+        },
+        {
+          "attendi_s": 15
+        },
+        {
+          "manda_log": "com.mg4.adb"
+        },
+        {
+          "verifica_log": {
+            "chiave": "verifica 0.1.1",
+            "contiene": "verifica 0.1.1"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "verifica.servizio",
+            "contiene": "✓ il servizio risponde a stato() da dentro"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "verifica.servizio",
+            "contiene": "✓ controllo uid del launcher: ammesso"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "verifica.servizio",
+            "contiene": "✓ controllo uid: rifiuta le app non firmate"
+          }
+        },
+        {
+          "verifica_log": {
+            "chiave": "servizio: chiamata rifiutata",
+            "non_contiene": "uid 1000"
+          }
+        },
+        {
+          "tasto_indietro": true
+        }
+      ],
+      "se_non_disponibile": "Se il launcher non è installato la riga dice «launcher non installato»: va bene lo stesso."
+    },
+    {
+      "id": "debug-adb-launcher",
+      "titolo": "La voce «Debug ADB» del launcher legge lo stato",
+      "passi": [
+        {
+          "chiedi": {
+            "it": "Apri le impostazioni del launcher → Sistema → Debug ADB e controlla che compaiano i due interruttori con lo stato (non un errore). Premi Fatto.",
+            "en": "Open the launcher settings → System → ADB debugging and check that both switches show their status (not an error). Press Done.",
+            "es": "Abre los ajustes del launcher → Sistema → Depuración ADB y comprueba que los dos interruptores muestran su estado (no un error). Pulsa Hecho.",
+            "de": "Öffne die Launcher-Einstellungen → System → ADB-Debugging und prüfe, dass beide Schalter ihren Status zeigen (kein Fehler). Fertig drücken.",
+            "pt": "Abre as definições do launcher → Sistema → Depuração ADB e verifica que os dois interruptores mostram o estado (não um erro). Prime Feito.",
+            "fr": "Ouvre les réglages du launcher → Système → Débogage ADB et vérifie que les deux interrupteurs affichent leur état (pas une erreur). Appuie sur Terminé.",
+            "tr": "Launcher ayarları → Sistem → ADB hata ayıklama'yı aç ve iki düğmenin durumunu gösterdiğini (hata değil) kontrol et. Tamam'a bas.",
+            "pl": "Otwórz ustawienia launchera → System → Debugowanie ADB i sprawdź, że oba przełączniki pokazują stan (nie błąd). Naciśnij Gotowe."
+          },
+          "max_s": 240
+        },
+        {
+          "screenshot": "launcher-debug-adb"
+        },
+        {
+          "manda_log": "com.mg4.adb"
+        },
+        {
+          "verifica_log": {
+            "chiave": "servizio: chiamata rifiutata",
+            "non_contiene": "com.mg4.launcher"
+          }
+        }
+      ]
+    }
+  ]
+}

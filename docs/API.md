@@ -12,8 +12,11 @@ Il launcher non tocca mai le proprietà dell'auto: chiede tutto a MG4 ADB tramit
   <uses-permission android:name="com.mg4.adb.permission.CONTROLLO" />
   ```
 - Il controllo si fa due volte: sul `bindService` (permesso del servizio) e a ogni chiamata
-  (`checkCallingPermission`). Un'app non firmata riceve `SecurityException` e nel log di MG4 ADB compare
-  `servizio: chiamata rifiutata (uid …)`.
+  (`checkPermission(permesso, pid, uid)` del chiamante; dalla 0.1.1 è ammessa anche l'app stessa). Un'app non firmata
+  riceve `SecurityException` e nel log di MG4 ADB compare
+  `servizio: chiamata rifiutata · uid … · <pacchetto> · serve com.mg4.adb.permission.CONTROLLO`.
+- Il launcher 1.4.2 (`svc/AdbClient.java`) segue già questo protocollo e non deve cambiare: nei log della 0.1.0 le sue
+  chiamate risultano riuscite («chi servizio com.mg4.launcher»).
 - Se MG4 ADB non è installata, `bindService` restituisce `false`: la voce nel launcher mostra «Installa MG4 ADB dallo
   Store» e non fa altro.
 

@@ -133,8 +133,9 @@ final class Verifiche {
     }
 
     /**
-     * verifica.servizio: il servizio per il launcher è dichiarato con il permesso di firma, risponde a stato() e il
-     * permesso è negato alle app non firmate con la chiave di piattaforma.
+     * verifica.servizio: il servizio per il launcher è dichiarato con il permesso di firma; il controllo fatto a ogni
+     * chiamata (AdbService.ammesso) ammette l'uid del launcher e rifiuta un'app non firmata; stato() risponde da dentro.
+     * Non è una chiamata vera da un altro processo: quella si vede nelle righe adb.* con «chi servizio com.mg4.launcher».
      */
     static String servizio(Context ctx) {
         StringBuilder sb = new StringBuilder();
@@ -152,16 +153,38 @@ final class Verifiche {
         } catch (Throwable e) {
             sb.append(" · ").append(NO).append(" servizio non trovato");
         }
-        // un'app installata non firmata con la chiave di piattaforma: il permesso deve risultarle negato
+        // un'app installata non firmata con la chiave di piattaforma: il servizio deve rifiutarla (stesso controllo delle chiamate)
         String other = unsignedPackage(ctx);
         if (other == null) sb.append(" · prova del rifiuto: nessuna app non firmata da provare");
         else {
-            boolean denied = pm.checkPermission(AdbService.PERMISSION, other) == PackageManager.PERMISSION_DENIED;
-            sb.append(" · ").append(denied ? SI + " rifiuta le app non firmate" : NO + " un'app non firmata ha il permesso");
+            int ou = uid(pm, other);
+            if (ou < 0) sb.append(" · prova del rifiuto: uid non letto");
+            else sb.append(" · ").append(AdbService.ammesso(ctx, ou, -1) == null ? SI + " controllo uid: rifiuta le app non firmate"
+                    : NO + " controllo uid: un'app non firmata sarebbe ammessa (" + other + ")");
         }
-        // risponde: collegamento al servizio e chiamata stato()
+        // stesso controllo che il servizio fa a ogni chiamata, con l'uid del launcher (0.1.1)
+        String launcher = "com.mg4.launcher";
+        int lu = uid(pm, launcher);
+        if (lu < 0) sb.append(" · launcher non installato");
+        else {
+            String how = AdbService.ammesso(ctx, lu, -1);
+            sb.append(" · ").append(how != null ? SI + " controllo uid del launcher: ammesso (" + how + ")" : NO + " controllo uid del launcher: rifiutato");
+        }
+        // da dentro: collegamento al servizio e chiamata stato()
         sb.append(" · ").append(ping(ctx));
         return sb.toString();
+    }
+
+    private static String cut(String s, int max) {
+        return s.length() <= max ? s : s.substring(0, max) + "…";
+    }
+
+    private static int uid(PackageManager pm, String pkg) {
+        try {
+            return pm.getApplicationInfo(pkg, 0).uid;
+        } catch (Throwable e) {
+            return -1;
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -191,9 +214,9 @@ final class Verifiche {
                         b.transact(AdbService.T_STATO, d, r, 0);
                         r.readException();
                         Bundle res = r.readInt() != 0 ? Bundle.CREATOR.createFromParcel(r) : null;
-                        out[0] = res != null && res.containsKey("usb") ? SI + " il servizio risponde a stato()" : NO + " risposta vuota";
+                        out[0] = res != null && res.containsKey("usb") ? SI + " il servizio risponde a stato() da dentro" : NO + " risposta vuota";
                     } catch (Throwable e) {
-                        out[0] = NO + " stato() non riuscito " + e.getClass().getSimpleName();
+                        out[0] = NO + " stato() non riuscito " + e.getClass().getSimpleName() + (e instanceof SecurityException && e.getMessage() != null ? ": " + cut(e.getMessage(), 120) : "");
                     } finally {
                         d.recycle();
                         r.recycle();

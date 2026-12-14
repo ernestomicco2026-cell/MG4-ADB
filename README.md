@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4ADB-0.1.0.apk"><img alt="Scarica / Download 0.1.0" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.0-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4ADB-0.1.1.apk"><img alt="Scarica / Download 0.1.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -20,7 +20,7 @@
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+**, **SWI69 Color Radio**, **SWI132**,
 > **SWI133** e **DBI68** (mercato turco, famiglia SWI68): il software si riconosce da solo · **one APK** for all of them,
 > the car software is detected by itself.
-> Versione **0.1.0 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.0 ALPHA**: built from
+> Versione **0.1.1 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.1 ALPHA**: built from
 > the original firmware, to be tested in the car.
 
 > [!CAUTION]
@@ -93,7 +93,7 @@ com'era, dimentica i computer autorizzati e solo dopo si disinstalla. Se la togl
 MG4 ADB si trova nello **Store** MG4 (etichetta ALPHA). Oppure:
 
 ```bash
-adb install -r -f MG4ADB-0.1.0.apk
+adb install -r -f MG4ADB-0.1.1.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma e gira come utente di sistema: solo così può comandare l'ADB.
@@ -124,6 +124,10 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.1.1
+- Controllo funzioni: la verifica del collegamento con il launcher ora dà l'esito corretto.
+- Registro: le richieste rifiutate indicano quale app le ha inviate.
 
 #### 0.1.0
 - Prima versione (ALPHA): ADB via USB e via Wi-Fi con un interruttore, stato riletto dopo ogni comando, avviso prima
@@ -169,7 +173,7 @@ time to turn anything off: switch both off first.
 
 ### Installation
 
-MG4 ADB is in the MG4 **Store** (ALPHA label), or: `adb install -r -f MG4ADB-0.1.0.apk`. The APK is signed with the
+MG4 ADB is in the MG4 **Store** (ALPHA label), or: `adb install -r -f MG4ADB-0.1.1.apk`. The APK is signed with the
 platform key and runs as the system user: that is the only way to control ADB.
 
 ### Updates
@@ -198,6 +202,10 @@ Even just **€2** is a great help to keep developing and testing new versions i
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.1.1
+- Function check: the launcher connection check now reports the correct result.
+- Log: rejected requests show which app sent them.
 
 #### 0.1.0
 - First version (ALPHA): ADB over USB and Wi-Fi with one switch, status read again after each command, warning before

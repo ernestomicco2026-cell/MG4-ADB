@@ -1,18 +1,20 @@
 package com.mg4.adb;
 
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Binder;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
+import android.os.Process;
 import android.os.RemoteException;
 
 /**
  * Servizio legato per il launcher MG4 (e per lo Store prima di disinstallare MG4 ADB). Protetto dal permesso di firma
  * com.mg4.adb.permission.CONTROLLO: lo hanno solo le app firmate con la stessa chiave di piattaforma delle app MG4.
- * Il controllo si fa due volte: android:permission sul servizio (bindService) e a ogni chiamata (enforceCallingPermission).
+ * Il controllo si fa due volte: android:permission sul servizio (bindService) e a ogni chiamata ({@link #ammesso}).
  * <p>
  * Protocollo (descritto in docs/API.md, compatibile con un file AIDL):
  * <pre>
@@ -48,11 +50,13 @@ public final class AdbService extends Service {
             }
             if (code < T_STATO || code > T_SPEGNI) return super.onTransact(code, data, reply, flags);
             data.enforceInterface(DESCRIPTOR);
-            if (checkCallingPermission(PERMISSION) != PackageManager.PERMISSION_GRANTED) {
-                Store.event(AdbService.this, "servizio: chiamata rifiutata (uid " + Binder.getCallingUid() + " senza permesso)");
-                throw new SecurityException("serve " + PERMISSION);
+            int uid = Binder.getCallingUid(), pid = Binder.getCallingPid();
+            if (ammesso(AdbService.this, uid, pid) == null) {
+                String msg = "serve " + PERMISSION;
+                Store.event(AdbService.this, "servizio: chiamata rifiutata · uid " + uid + " · " + pkg(AdbService.this, uid) + " · " + msg);
+                throw new SecurityException(msg);
             }
-            String who = caller();
+            String who = uid == Process.myUid() ? "servizio (app stessa)" : "servizio " + pkg(AdbService.this, uid);
             Bundle out;
             switch (code) {
                 case T_STATO:
@@ -83,9 +87,21 @@ public final class AdbService extends Service {
         }
     };
 
-    private String caller() {
-        String[] p = getPackageManager().getPackagesForUid(Binder.getCallingUid());
-        return "servizio " + (p == null || p.length == 0 ? "uid " + Binder.getCallingUid() : p[0]);
+    /**
+     * 0.1.1: chi può chiamare, «app stessa» o «permesso di firma»; null = rifiutato. Prima si usava
+     * checkCallingPermission(), che fuori da una chiamata fra processi rifiuta sempre: la prova interna dell'app
+     * (stesso processo) veniva respinta. checkPermission(pid, uid) non ha quella scorciatoia: lo ottengono le app
+     * firmate con la chiave di piattaforma che dichiarano il permesso (launcher, Store) e l'uid di sistema.
+     */
+    static String ammesso(Context c, int uid, int pid) {
+        if (uid == Process.myUid()) return "app stessa";
+        if (c.checkPermission(PERMISSION, pid, uid) == PackageManager.PERMISSION_GRANTED) return "permesso di firma";
+        return null;
+    }
+
+    static String pkg(Context c, int uid) {
+        String[] p = c.getPackageManager().getPackagesForUid(uid);
+        return p == null || p.length == 0 ? "uid " + uid + " (pacchetto sconosciuto)" : p[0];
     }
 
     private Bundle stato() {
