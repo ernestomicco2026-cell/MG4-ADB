@@ -279,7 +279,7 @@ final class Adb {
     private Esito usbOn(Stato before) {
         if (!usbAvailable()) return new Esito(Esito.NON_DISPONIBILE, R.string.e_usb_unavailable, "proprietà non scrivibili su questo software");
         Marcia.Lettura g = Marcia.get(ctx).read(4000);
-        if (g.known && !g.parked) return new Esito(Esito.RIFIUTATO, R.string.e_not_park, "leva non in P (" + g.text() + ")");
+        if (g.notParkedForUsb()) return new Esito(Esito.RIFIUTATO, R.string.e_not_park, "leva non in P (" + g.text() + ")");
         if (before.usbOn) return new Esito(Esito.OK, R.string.e_usb_already_on, "era già acceso");
         saveOriginals(before);
         StringBuilder err = new StringBuilder();
@@ -364,7 +364,7 @@ final class Adb {
         if (!wifiAvailable()) return new Esito(Esito.NON_DISPONIBILE, R.string.e_wifi_unavailable, "porta non scrivibile su questo software");
         if (port < 1024 || port > 65535) return new Esito(Esito.RIFIUTATO, R.string.e_bad_port, "porta non valida " + port);
         Marcia.Lettura g = Marcia.get(ctx).read(5000);
-        if (!g.known) return new Esito(Esito.RIFIUTATO, R.string.e_gear_unknown, "leva non letta (" + g.how + ")");
+        if (!g.known) return new Esito(Esito.RIFIUTATO, R.string.e_gear_unknown, "leva " + g.text());
         if (!g.parked) return new Esito(Esito.RIFIUTATO, R.string.e_not_park, "leva non in P (" + g.text() + ")");
         if (before.wifiOn && before.wifiPort == port) return new Esito(Esito.OK, R.string.e_wifi_already_on, "era già acceso", port);
         saveOriginals(before);

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4ADB-0.1.1.apk"><img alt="Scarica / Download 0.1.1" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.1-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4ADB-0.1.2.apk"><img alt="Scarica / Download 0.1.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -20,7 +20,7 @@
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+**, **SWI69 Color Radio**, **SWI132**,
 > **SWI133** e **DBI68** (mercato turco, famiglia SWI68): il software si riconosce da solo · **one APK** for all of them,
 > the car software is detected by itself.
-> Versione **0.1.1 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.1 ALPHA**: built from
+> Versione **0.1.2 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.2 ALPHA**: built from
 > the original firmware, to be tested in the car.
 
 > [!CAUTION]
@@ -93,7 +93,7 @@ com'era, dimentica i computer autorizzati e solo dopo si disinstalla. Se la togl
 MG4 ADB si trova nello **Store** MG4 (etichetta ALPHA). Oppure:
 
 ```bash
-adb install -r -f MG4ADB-0.1.1.apk
+adb install -r -f MG4ADB-0.1.2.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma e gira come utente di sistema: solo così può comandare l'ADB.
@@ -124,6 +124,12 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 [![Offrimi un caffè con PayPal](https://img.shields.io/badge/Offrimi%20un%20caff%C3%A8-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Versioni
+
+#### 0.1.2
+- Leva del cambio: il registro riporta sempre il valore ricevuto dall'auto, compresa la risposta vuota.
+- Leva del cambio: prima della marcia si leggono accensione e stato READY; con l'auto spenta o il servizio non pronto la lettura risulta «non disponibile».
+- Leva del cambio: i codici diversi da P, R, N e D non sono considerati validi e l'ADB via Wi-Fi resta spento.
+- Controllo funzioni: con l'auto spenta la verifica del Wi-Fi non segnala più un errore.
 
 #### 0.1.1
 - Controllo funzioni: la verifica del collegamento con il launcher ora dà l'esito corretto.
@@ -173,7 +179,7 @@ time to turn anything off: switch both off first.
 
 ### Installation
 
-MG4 ADB is in the MG4 **Store** (ALPHA label), or: `adb install -r -f MG4ADB-0.1.1.apk`. The APK is signed with the
+MG4 ADB is in the MG4 **Store** (ALPHA label), or: `adb install -r -f MG4ADB-0.1.2.apk`. The APK is signed with the
 platform key and runs as the system user: that is the only way to control ADB.
 
 ### Updates
@@ -202,6 +208,12 @@ Even just **€2** is a great help to keep developing and testing new versions i
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT)
 
 ### Changelog
+
+#### 0.1.2
+- Gear lever: the log always shows the value received from the car, including an empty reply.
+- Gear lever: ignition and READY state are read before the gear; with the car off or the service not ready the reading is "not available".
+- Gear lever: codes other than P, R, N and D are not considered valid and ADB over Wi-Fi stays off.
+- Function check: with the car off the Wi-Fi check no longer reports an error.
 
 #### 0.1.1
 - Function check: the launcher connection check now reports the correct result.

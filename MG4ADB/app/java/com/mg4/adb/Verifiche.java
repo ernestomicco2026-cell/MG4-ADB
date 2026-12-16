@@ -125,7 +125,7 @@ final class Verifiche {
         Marcia.Lettura g = Marcia.get(ctx).read(5000);
         Boolean l = Prop.listening(Store.port(ctx));
         return (av ? SI + " voce Wi-Fi disponibile (porta via " + via + ")" : NO + " voce Wi-Fi nascosta (porta non scrivibile)")
-                + " · " + (g.known ? SI : NO) + " leva " + g.text()
+                + " · " + (g.known ? SI + " " : g.unavailable ? "" : NO + " ") + "leva " + g.text()
                 + " · IP " + (s.ip == null ? "assente" : "presente" + (s.hotspot ? " (hotspot)" : ""))
                 + " · porte in ascolto " + (l == null ? NO + " non leggibili" : SI + " leggibili")
                 + " · stato letto: " + (s.wifiOn ? "acceso porta " + s.wifiPort : "spento") + " · scelta utente "

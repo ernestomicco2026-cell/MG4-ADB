@@ -1,7 +1,7 @@
 {
-  "version": "0.1.1",
-  "apk": "releases/MG4ADB-0.1.1.apk",
+  "version": "0.1.2",
+  "apk": "releases/MG4ADB-0.1.2.apk",
   "size": 160991,
-  "sha256": "5d70026241d92bf6f332e9bb34ace076a526f8aecd939a71acb214221bbc9730",
-  "notes": "Controllo funzioni: la verifica del collegamento con il launcher ora dà l'esito corretto. Registro: le richieste rifiutate indicano quale app le ha inviate."
+  "sha256": "06df0347504687a993ac786aa2c7c4405f7f189bcc6a5f8217ae4107cdf4b211",
+  "notes": "Leva del cambio: il registro riporta sempre il valore ricevuto dall'auto, compresa la risposta vuota. Leva del cambio: prima della marcia si leggono accensione e stato READY; con l'auto spenta o il servizio non pronto la lettura risulta «non disponibile». Leva del cambio: i codici diversi da P, R, N e D non sono considerati validi e l'ADB via Wi-Fi resta spento. Controllo funzioni: con l'auto spenta la verifica del Wi-Fi non segnala più un errore."
 }
