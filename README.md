@@ -112,6 +112,7 @@ Telegram, dicendo il software dell'auto (es. SWI68 R69) e cosa è successo.
 
 L'idea viene da **[ADBUtil](https://github.com/lkernan/ADBUtil)** di **lkernan** (licenza MIT), provata su MG4 dal
 2022 al 2025. MG4 ADB è scritta da zero, nello stile delle app MG4.
+Il testo della sua licenza è in [`licenses/ADBUtil-MIT.txt`](licenses/ADBUtil-MIT.txt).
 
 ### Sostieni il progetto
 
@@ -196,6 +197,7 @@ group with the car software (e.g. SWI68 R69) and what happened.
 
 The idea comes from **[ADBUtil](https://github.com/lkernan/ADBUtil)** by **lkernan** (MIT licence), tested on MG4 from
 2022 to 2025. MG4 ADB is written from scratch, in the style of the MG4 apps.
+The text of its licence is in [`licenses/ADBUtil-MIT.txt`](licenses/ADBUtil-MIT.txt).
 
 ### Support the project
 
