@@ -44,3 +44,7 @@ li scarica build.sh. Prove senza Android (lettura della leva): `./prove/prove.sh
 ## A ogni nuova versione
 `version.properties`, `releases/latest.json` (version, apk, size, sha256, notes), changelog IT + EN del README
 (solo il numero di versione, niente date). Dalla 0.1.2 niente copioni di MG4 Collaudo.
+
+## README
+- Il README resta corto: in "Versioni" e "Changelog" c'è solo l'ultima versione. A ogni nuova versione la sezione precedente
+  si sposta in cima a `CHANGELOG.md` (italiano e inglese), poi si scrive quella nuova.
