@@ -16,9 +16,6 @@
     <string name="m_connect">Bilgisayarda: %1$s</string>
     <string name="m_no_ip" formatted="false">Wi-Fi ağı yok: aracı bir Wi-Fi ağına bağla ya da hotspot\'unu aç</string>
     <string name="m_hotspot" formatted="false">araç hotspot\'u</string>
-    <string name="m_port" formatted="false">Port</string>
-    <string name="m_port_reset">%1$d\'e dön</string>
-    <string name="m_port_locked" formatted="false">Portu değiştirmek için önce Wi-Fi üzerinden ADB\'yi kapat</string>
     <string name="m_wifi_rule" formatted="false">Yalnızca vites P\'deyken açılır</string>
     <string name="m_gear_p" formatted="false">vites P\'de</string>
     <string name="m_gear_not_p" formatted="false">vites P\'de değil</string>
@@ -37,7 +34,6 @@
     <string name="e_refused">Sistem komutu reddetti (%1$s)</string>
     <string name="e_not_park" formatted="false">Vitesi P\'ye al</string>
     <string name="e_gear_unknown" formatted="false">Vites okunamıyor: Wi-Fi üzerinden ADB kapalı kalıyor</string>
-    <string name="e_bad_port" formatted="false">Geçersiz port</string>
     <string name="e_usb_unavailable" formatted="false">Bu yazılımda USB üzerinden ADB yok</string>
     <string name="e_wifi_unavailable" formatted="false">Bu yazılımda Wi-Fi üzerinden ADB yok</string>
     <string name="e_usb_on_ok" formatted="false">USB üzerinden ADB açık ve doğrulandı</string>
@@ -96,7 +92,6 @@
     <string name="d_cancel" formatted="false">İptal</string>
     <string name="g_lang" formatted="false">Dil</string>
     <string name="g_theme" formatted="false">Tema</string>
-    <string name="g_uninstall" formatted="false">Kaldır</string>
     <string name="g_upd_log" formatted="false">Güncellemeler ve kayıtlar</string>
     <string name="n_download" formatted="false">İndir</string>
     <string name="n_later" formatted="false">Sonra</string>
@@ -133,4 +128,20 @@
     <string name="u_paused_data">Veri bağlantısında duraklatıldı (%1$s / %2$s MB)</string>
     <string name="u_updated" formatted="false">Güncellendi</string>
     <string name="u_wait_data">Veri bağlantısı: onay ya da Wi-Fi bekleniyor (%1$s MB)</string>
+    <string name="g_app" formatted="false">Uygulama</string>
+    <string name="s_licence" formatted="false">Lisans</string>
+    <string name="s_licence_sub" formatted="false">Özgür yazılım · GNU GPL-3.0 veya sonrası</string>
+    <string name="s_licence_btn" formatted="false">Aç</string>
+    <string name="l_title" formatted="false">Lisans</string>
+    <string name="l_copyright">%1$s © 2026 ernestomicco2026-cell ve katkıda bulunanlar</string>
+    <string name="l_free" formatted="false">GNU GPL-3.0 veya sonrası lisanslı özgür yazılımdır: aynı lisansla kullanılabilir, incelenebilir, değiştirilebilir ve yeniden dağıtılabilir.</string>
+    <string name="l_warranty" formatted="false">Hiçbir garanti olmaksızın sunulur.</string>
+    <string name="l_source">Kaynak kod: %1$s</string>
+    <string name="l_read" formatted="false">Lisansın tamamını oku</string>
+    <string name="l_third" formatted="false">Üçüncü taraf bölümleri</string>
+    <string name="l_third_adbutil" formatted="false">lkernan\'ın ADBUtil\'i · MIT lisansı (çıkış fikri: MG4 ADB\'nin kodu sıfırdan yazıldı)</string>
+    <string name="l_marks" formatted="false">MG ve SAIC markaları ve logoları sahiplerine aittir.</string>
+    <string name="l_full_title" formatted="false">Lisansın tamamı (aslı gibi İngilizce)</string>
+    <string name="l_missing" formatted="false">Lisans metni uygulamada yok: kaynak koddaki LICENSE dosyasında bulabilirsin.</string>
+    <string name="d_close" formatted="false">Kapat</string>
 </resources>

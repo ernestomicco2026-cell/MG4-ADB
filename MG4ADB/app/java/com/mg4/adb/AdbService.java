@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.adb;
 
 import android.app.Service;
@@ -21,7 +23,7 @@ import android.os.RemoteException;
  * interface IControllo {   // descrittore "com.mg4.adb.IControllo"
  *     Bundle stato();                          // 1
  *     Bundle usb(boolean acceso);              // 2
- *     Bundle wifi(boolean acceso, int porta);  // 3  (porta 0 = quella scelta nell'app)
+ *     Bundle wifi(boolean acceso, int porta);  // 3  (dalla 0.1.3 la porta è sempre 5555: quella passata si ignora)
  *     Bundle spegniTutto();                    // 4
  * }
  * </pre>
@@ -69,10 +71,9 @@ public final class AdbService extends Service {
                 }
                 case T_WIFI: {
                     boolean on = data.readInt() != 0;
-                    int port = data.readInt();
-                    if (port <= 0) port = Store.port(AdbService.this);
-                    else if (on) Store.setPort(AdbService.this, port);
-                    out = esito(Adb.get(AdbService.this).wifiSync(on, port, who));
+                    int asked = data.readInt();   // 0.1.3: porta fissa, quella chiesta si ignora (resta nel log)
+                    out = esito(Adb.get(AdbService.this).wifiSync(on, Store.PORT,
+                            asked > 0 && asked != Store.PORT ? who + " (porta chiesta " + asked + ", usata " + Store.PORT + ")" : who));
                     break;
                 }
                 default:
@@ -110,7 +111,7 @@ public final class AdbService extends Service {
         Bundle b = new Bundle();
         b.putBoolean("usb", s.usbOn);
         b.putBoolean("wifi", s.wifiOn);
-        b.putInt("porta", s.wifiOn ? s.wifiPort : Store.port(this));
+        b.putInt("porta", s.wifiOn ? s.wifiPort : Store.PORT);
         b.putString("ip", s.ip == null ? "" : s.ip);
         b.putBoolean("hotspot", s.hotspot);
         b.putBoolean("usbDisponibile", a.usbAvailable());

@@ -40,6 +40,9 @@
         android:directBootAware="true"
         android:theme="@style/Adb">
 
+        <!-- icona per il tema chiaro (regola comune delle app MG4): la leggono launcher, Store e Task Manager -->
+        <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_adb_giorno" />
+
         <activity
             android:name=".AdbActivity"
             android:launchMode="singleTask"

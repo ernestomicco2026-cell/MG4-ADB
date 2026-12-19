@@ -31,7 +31,7 @@ package com.mg4.adb;
 interface IControllo {
     Bundle stato();                          // 1
     Bundle usb(boolean acceso);              // 2
-    Bundle wifi(boolean acceso, int porta);  // 3   porta 0 = quella scelta in MG4 ADB
+    Bundle wifi(boolean acceso, int porta);  // 3   dalla 0.1.3 la porta è sempre 5555 (quella passata si ignora)
     Bundle spegniTutto();                    // 4
 }
 ```
@@ -43,7 +43,7 @@ Parcel d = Parcel.obtain(), r = Parcel.obtain();
 try {
     d.writeInterfaceToken("com.mg4.adb.IControllo");
     d.writeInt(1);          // wifi(acceso = true, …)
-    d.writeInt(0);          // porta 0 = quella scelta in MG4 ADB
+    d.writeInt(0);          // porta: si ignora, dalla 0.1.3 è sempre 5555
     binder.transact(IBinder.FIRST_CALL_TRANSACTION + 2, d, r, 0);
     r.readException();
     Bundle esito = r.readInt() != 0 ? Bundle.CREATOR.createFromParcel(r) : null;
@@ -59,7 +59,7 @@ mai dal thread principale del launcher.**
 |---|---|---|
 | `usb` | boolean | ADB via USB acceso **davvero** (sys.usb.state contiene adb e adbd è in esecuzione) |
 | `wifi` | boolean | ADB via Wi-Fi acceso davvero (adbd in ascolto sulla porta) |
-| `porta` | int | porta in uso (o quella scelta, se spento) |
+| `porta` | int | porta in uso (5555; se spento 5555) |
 | `ip` | String | indirizzo IP dell'auto sulla rete Wi-Fi o del suo hotspot, `""` se manca. **Solo per lo schermo: mai nei log** |
 | `hotspot` | boolean | l'IP è quello dell'hotspot dell'auto |
 | `usbDisponibile` / `wifiDisponibile` | boolean | la voce esiste su questo software (se `false` nel launcher va nascosta) |
@@ -91,5 +91,5 @@ launcher mostra `messaggio` e non riprova da solo (niente tentativi a raffica).
 ## Voce consigliata nel launcher (Sistema → «Debug ADB»)
 
 Righe: «ADB via USB» (interruttore), «ADB via Wi-Fi» (interruttore, sotto: `ip:porta` e «adb connect …»), «Apri MG4 ADB»
-(porta e computer autorizzati). Rilettura con `stato()` all'apertura della pagina e ogni 2-3 s mentre è aperta. Log del
+(computer autorizzati). Rilettura con `stato()` all'apertura della pagina e ogni 2-3 s mentre è aperta. Log del
 launcher: `adb.launcher: <usb|wifi> <acceso|spento> · esito <esito> · <motivo>` (mai l'IP).

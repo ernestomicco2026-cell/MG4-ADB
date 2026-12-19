@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.adb;
 
 import android.content.Context;
@@ -86,7 +88,10 @@ final class Adb {
     private volatile boolean busy;
 
     static synchronized Adb get(Context c) {
-        if (instance == null) instance = new Adb(c.getApplicationContext());
+        if (instance == null) {
+            instance = new Adb(c.getApplicationContext());
+            Store.migratePort(instance.ctx);   // 0.1.3: porta fissa 5555 (una volta sola)
+        }
         return instance;
     }
 
@@ -115,7 +120,7 @@ final class Adb {
         s.adbEnabled = Prop.globalInt(ctx, K_ADB_ENABLED, -1);
         s.adbdRunning = "running".equals(s.adbd);
         s.usbOn = s.adbdRunning && s.usbState.contains("adb");
-        int p = Store.port(ctx);
+        int p = Store.PORT;
         int active = activePort(s);
         Boolean l = Prop.listening(active > 0 ? active : p);
         s.wifiPort = active > 0 ? active : p;
@@ -362,7 +367,6 @@ final class Adb {
 
     private Esito wifiOn(Stato before, int port) {
         if (!wifiAvailable()) return new Esito(Esito.NON_DISPONIBILE, R.string.e_wifi_unavailable, "porta non scrivibile su questo software");
-        if (port < 1024 || port > 65535) return new Esito(Esito.RIFIUTATO, R.string.e_bad_port, "porta non valida " + port);
         Marcia.Lettura g = Marcia.get(ctx).read(5000);
         if (!g.known) return new Esito(Esito.RIFIUTATO, R.string.e_gear_unknown, "leva " + g.text());
         if (!g.parked) return new Esito(Esito.RIFIUTATO, R.string.e_not_park, "leva non in P (" + g.text() + ")");
@@ -485,8 +489,13 @@ final class Adb {
             }
             s = read();
             if (Store.wantWifi(ctx) && !s.wifiOn) {
-                Esito e = wifiOn(s, Store.port(ctx));
+                Esito e = wifiOn(s, Store.PORT);
                 Store.event(ctx, "adb.wifi: ripristino (" + why + ") · esito " + e.code + " · motivo " + e.motivo);
+                if (!e.ok()) done = false;
+            } else if (Store.wantWifi(ctx) && s.wifiPort != Store.PORT && !Store.wifiProp(ctx).isEmpty()) {
+                // 0.1.3: acceso da noi su un'altra porta (scelta delle versioni prima): si rimette su 5555, solo in P
+                Esito e = wifiOn(s, Store.PORT);
+                Store.event(ctx, "adb.wifi: porta " + s.wifiPort + " → " + Store.PORT + " (" + why + ") · esito " + e.code + " · motivo " + e.motivo);
                 if (!e.ok()) done = false;
             } else if (!Store.wantWifi(ctx) && s.wifiOn && !Store.wifiProp(ctx).isEmpty()) {
                 Esito e = wifiOff(s);

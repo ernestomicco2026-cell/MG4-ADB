@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4ADB-0.1.2.apk"><img alt="Scarica / Download 0.1.2" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.2-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4ADB-0.1.3.apk"><img alt="Scarica / Download 0.1.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -20,7 +20,7 @@
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+**, **SWI69 Color Radio**, **SWI132**,
 > **SWI133** e **DBI68** (mercato turco, famiglia SWI68): il software si riconosce da solo · **one APK** for all of them,
 > the car software is detected by itself.
-> Versione **0.1.2 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.2 ALPHA**: built from
+> Versione **0.1.3 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.3 ALPHA**: built from
 > the original firmware, to be tested in the car.
 
 > [!CAUTION]
@@ -47,7 +47,7 @@
 <td width="50%" valign="top"><img src="docs/6-conferma-computer-notte.png" alt="Conferma del computer" width="100%"><br>
 <sub><b>Conferma del computer</b> con l'impronta della sua chiave (impronta d'esempio) · <i><b>Computer confirmation</b> with its key fingerprint (sample)</i></sub></td>
 <td width="50%" valign="top"><img src="docs/3-impostazioni-sistema-giorno.png" alt="Impostazioni" width="100%"><br>
-<sub><b>Impostazioni</b> come il launcher MG4: Aspetto e lingua, Sistema, Disinstalla in rosso · <i><b>Settings</b> like the MG4 launcher</i></sub></td>
+<sub><b>Impostazioni</b> come il launcher MG4: Aspetto e lingua, Sistema, Licenza, Disinstalla in rosso · <i><b>Settings</b> like the MG4 launcher, with Licence</i></sub></td>
 </tr>
 </table>
 
@@ -62,7 +62,7 @@ all'auto e installare app, leggere i log o fare prove. È un'unica app per tutti
 dalle impostazioni del launcher MG4.
 
 - **ADB via USB**: un interruttore. Il computer va collegato alla porta USB-C dell'auto con un cavo dati.
-- **ADB via Wi-Fi**: un interruttore, porta di serie **5555** (si può cambiare). La schermata mostra l'indirizzo da
+- **ADB via Wi-Fi**: un interruttore, porta **5555** (fissa). La schermata mostra l'indirizzo da
   scrivere sul computer, per esempio `adb connect 192.168.1.37:5555`. Si accende **solo con la leva in P**; poi resta
   acceso finché non lo spegni tu, anche dopo un riavvio.
 - **Stato sempre vero**: dopo ogni comando MG4 ADB rilegge lo stato dell'auto. Dice «fatto» solo se è cambiato davvero;
@@ -93,7 +93,7 @@ com'era, dimentica i computer autorizzati e solo dopo si disinstalla. Se la togl
 MG4 ADB si trova nello **Store** MG4 (etichetta ALPHA). Oppure:
 
 ```bash
-adb install -r -f MG4ADB-0.1.2.apk
+adb install -r -f MG4ADB-0.1.3.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma e gira come utente di sistema: solo così può comandare l'ADB.
@@ -126,11 +126,12 @@ Anche solo **2 €** sono un aiuto prezioso per continuare a sviluppare e provar
 
 ### Versioni
 
-#### 0.1.2
-- Leva del cambio: il registro riporta sempre il valore ricevuto dall'auto, compresa la risposta vuota.
-- Leva del cambio: prima della marcia si leggono accensione e stato READY; con l'auto spenta o il servizio non pronto la lettura risulta «non disponibile».
-- Leva del cambio: i codici diversi da P, R, N e D non sono considerati validi e l'ADB via Wi-Fi resta spento.
-- Controllo funzioni: con l'auto spenta la verifica del Wi-Fi non segnala più un errore.
+#### 0.1.3
+- ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555.
+- Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore.
+- Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4.
+- Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet.
+- Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager.
 
 Le versioni precedenti sono in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -145,7 +146,7 @@ install apps, read logs or run tests. One app for every software, and it can als
 settings.
 
 - **ADB over USB**: one switch. Connect the computer to the car's USB-C port with a data cable.
-- **ADB over Wi-Fi**: one switch, default port **5555** (it can be changed). The screen shows the address for the
+- **ADB over Wi-Fi**: one switch, port **5555** (fixed). The screen shows the address for the
   computer, e.g. `adb connect 192.168.1.37:5555`. It turns on **only with the lever in P**, then stays on until you
   turn it off, even after a restart.
 - **Always the real status**: after each command MG4 ADB reads the car status again. It says "done" only if it really
@@ -171,7 +172,7 @@ time to turn anything off: switch both off first.
 
 ### Installation
 
-MG4 ADB is in the MG4 **Store** (ALPHA label), or: `adb install -r -f MG4ADB-0.1.2.apk`. The APK is signed with the
+MG4 ADB is in the MG4 **Store** (ALPHA label), or: `adb install -r -f MG4ADB-0.1.3.apk`. The APK is signed with the
 platform key and runs as the system user: that is the only way to control ADB.
 
 ### Updates
@@ -202,11 +203,12 @@ Even just **€2** is a great help to keep developing and testing new versions i
 
 ### Changelog
 
-#### 0.1.2
-- Gear lever: the log always shows the value received from the car, including an empty reply.
-- Gear lever: ignition and READY state are read before the gear; with the car off or the service not ready the reading is "not available".
-- Gear lever: codes other than P, R, N and D are not considered valid and ADB over Wi-Fi stays off.
-- Function check: with the car off the Wi-Fi check no longer reports an error.
+#### 0.1.3
+- ADB over Wi-Fi: the port is always 5555; a port chosen before is set back to 5555.
+- Computer confirmation: when ADB turns off the log shows "listening stopped" instead of an error.
+- Screen: X and gear with the same drawing, size and position as the other MG4 apps.
+- Licence: new item in Settings → System with the GNU GPL-3.0 or later licence, readable without internet.
+- Icon: light version for the day theme, used by the launcher, the Store and the Task Manager.
 
 Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -214,6 +216,6 @@ Earlier versions are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licenza / License
 
-**IT:** MG4 ADB è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 Ernesto Micco e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. ADBUtil resta con licenza MIT.
+**IT:** MG4 ADB è software libero: il codice di questo repository è pubblicato con licenza [GNU GPL-3.0 o successive (GPL-3.0-or-later)](LICENSE). Puoi usarlo, studiarlo, modificarlo e ridistribuirlo, a condizione di mantenere la stessa licenza, i crediti e il codice sorgente pubblico. È fornito senza alcuna garanzia. Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi. Marchi, loghi, file e materiali di terzi (compresi quelli di MG e SAIC) restano dei rispettivi proprietari. ADBUtil resta con licenza MIT.
 
-**EN:** MG4 ADB is free software: the code in this repository is released under the [GNU GPL-3.0](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 Ernesto Micco and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. ADBUtil remains under the MIT license.
+**EN:** MG4 ADB is free software: the code in this repository is released under the [GNU GPL-3.0 or later (GPL-3.0-or-later)](LICENSE) license. You may use, study, modify and redistribute it, provided you keep the same license, the credits and the source code public. It comes with no warranty. Copyright © 2026 ernestomicco2026-cell and the authors of the contributions. Third-party trademarks, logos, files and materials (including those of MG and SAIC) belong to their owners. ADBUtil remains under the MIT license.

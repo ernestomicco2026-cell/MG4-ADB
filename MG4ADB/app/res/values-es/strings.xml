@@ -16,9 +16,6 @@
     <string name="m_connect">En el ordenador: %1$s</string>
     <string name="m_no_ip" formatted="false">Sin red Wi-Fi: conecta el coche a una red Wi-Fi o activa su punto de acceso</string>
     <string name="m_hotspot" formatted="false">punto de acceso del coche</string>
-    <string name="m_port" formatted="false">Puerto</string>
-    <string name="m_port_reset">Volver a %1$d</string>
-    <string name="m_port_locked" formatted="false">Apaga primero el ADB por Wi-Fi para cambiar el puerto</string>
     <string name="m_wifi_rule" formatted="false">Solo se enciende con la palanca en P</string>
     <string name="m_gear_p" formatted="false">palanca en P</string>
     <string name="m_gear_not_p" formatted="false">palanca fuera de P</string>
@@ -37,7 +34,6 @@
     <string name="e_refused">El sistema rechazó el comando (%1$s)</string>
     <string name="e_not_park" formatted="false">Pon la palanca en P</string>
     <string name="e_gear_unknown" formatted="false">No consigo leer la palanca: el ADB por Wi-Fi sigue apagado</string>
-    <string name="e_bad_port" formatted="false">Puerto no válido</string>
     <string name="e_usb_unavailable" formatted="false">ADB por USB no disponible en este software</string>
     <string name="e_wifi_unavailable" formatted="false">ADB por Wi-Fi no disponible en este software</string>
     <string name="e_usb_on_ok" formatted="false">ADB por USB encendido y verificado</string>
@@ -96,7 +92,6 @@
     <string name="d_cancel" formatted="false">Cancelar</string>
     <string name="g_lang" formatted="false">Idioma</string>
     <string name="g_theme" formatted="false">Tema</string>
-    <string name="g_uninstall" formatted="false">Desinstalar</string>
     <string name="g_upd_log" formatted="false">Actualizaciones y registros</string>
     <string name="n_download" formatted="false">Descargar</string>
     <string name="n_later" formatted="false">Más tarde</string>
@@ -133,4 +128,20 @@
     <string name="u_paused_data">En pausa con la conexión de datos (%1$s de %2$s MB)</string>
     <string name="u_updated" formatted="false">Actualizada</string>
     <string name="u_wait_data">Conexión de datos: espero el OK o el Wi-Fi (%1$s MB)</string>
+    <string name="g_app" formatted="false">Aplicación</string>
+    <string name="s_licence" formatted="false">Licencia</string>
+    <string name="s_licence_sub" formatted="false">Software libre · GNU GPL-3.0 o posterior</string>
+    <string name="s_licence_btn" formatted="false">Abrir</string>
+    <string name="l_title" formatted="false">Licencia</string>
+    <string name="l_copyright">%1$s © 2026 ernestomicco2026-cell y los autores de las contribuciones</string>
+    <string name="l_free" formatted="false">Es software libre con licencia GNU GPL-3.0 o posterior: se puede usar, estudiar, modificar y redistribuir con la misma licencia.</string>
+    <string name="l_warranty" formatted="false">Se ofrece sin ninguna garantía.</string>
+    <string name="l_source">Código fuente: %1$s</string>
+    <string name="l_read" formatted="false">Leer la licencia completa</string>
+    <string name="l_third" formatted="false">Partes de terceros</string>
+    <string name="l_third_adbutil" formatted="false">ADBUtil de lkernan · licencia MIT (idea de partida: el código de MG4 ADB está escrito desde cero)</string>
+    <string name="l_marks" formatted="false">Las marcas y logotipos de MG y SAIC pertenecen a sus propietarios.</string>
+    <string name="l_full_title" formatted="false">Licencia completa (en inglés, como el original)</string>
+    <string name="l_missing" formatted="false">El texto de la licencia no está en la app: está en el archivo LICENSE del código fuente.</string>
+    <string name="d_close" formatted="false">Cerrar</string>
 </resources>

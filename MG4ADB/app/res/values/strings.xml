@@ -16,9 +16,6 @@
     <string name="m_connect">On the computer: %1$s</string>
     <string name="m_no_ip" formatted="false">No Wi-Fi network: connect the car to Wi-Fi or turn on its hotspot</string>
     <string name="m_hotspot" formatted="false">car hotspot</string>
-    <string name="m_port" formatted="false">Port</string>
-    <string name="m_port_reset">Back to %1$d</string>
-    <string name="m_port_locked" formatted="false">Turn ADB over Wi-Fi off first to change the port</string>
     <string name="m_wifi_rule" formatted="false">Turns on only with the lever in P</string>
     <string name="m_gear_p" formatted="false">lever in P</string>
     <string name="m_gear_not_p" formatted="false">lever not in P</string>
@@ -37,7 +34,6 @@
     <string name="e_refused">The system refused the command (%1$s)</string>
     <string name="e_not_park" formatted="false">Put the lever in P</string>
     <string name="e_gear_unknown" formatted="false">I cannot read the lever: ADB over Wi-Fi stays off</string>
-    <string name="e_bad_port" formatted="false">Invalid port</string>
     <string name="e_usb_unavailable" formatted="false">ADB over USB is not available on this software</string>
     <string name="e_wifi_unavailable" formatted="false">ADB over Wi-Fi is not available on this software</string>
     <string name="e_usb_on_ok" formatted="false">ADB over USB on and verified</string>
@@ -96,7 +92,6 @@
     <string name="d_cancel" formatted="false">Cancel</string>
     <string name="g_lang" formatted="false">Language</string>
     <string name="g_theme" formatted="false">Theme</string>
-    <string name="g_uninstall" formatted="false">Uninstall</string>
     <string name="g_upd_log" formatted="false">Updates and logs</string>
     <string name="n_download" formatted="false">Download</string>
     <string name="n_later" formatted="false">Later</string>
@@ -133,4 +128,20 @@
     <string name="u_paused_data">Paused on the data connection (%1$s of %2$s MB)</string>
     <string name="u_updated" formatted="false">Updated</string>
     <string name="u_wait_data">Data connection: waiting for your OK or Wi-Fi (%1$s MB)</string>
+    <string name="g_app" formatted="false">App</string>
+    <string name="s_licence" formatted="false">Licence</string>
+    <string name="s_licence_sub" formatted="false">Free software · GNU GPL-3.0 or later</string>
+    <string name="s_licence_btn" formatted="false">Open</string>
+    <string name="l_title" formatted="false">Licence</string>
+    <string name="l_copyright">%1$s © 2026 ernestomicco2026-cell and the contributors</string>
+    <string name="l_free" formatted="false">It is free software under the GNU GPL-3.0 or later: you can use, study, modify and redistribute it under the same licence.</string>
+    <string name="l_warranty" formatted="false">It comes with no warranty of any kind.</string>
+    <string name="l_source">Source code: %1$s</string>
+    <string name="l_read" formatted="false">Read the full licence</string>
+    <string name="l_third" formatted="false">Third-party parts</string>
+    <string name="l_third_adbutil" formatted="false">ADBUtil by lkernan · MIT licence (starting idea: MG4 ADB\'s code is written from scratch)</string>
+    <string name="l_marks" formatted="false">MG and SAIC trademarks and logos belong to their owners.</string>
+    <string name="l_full_title" formatted="false">Full licence</string>
+    <string name="l_missing" formatted="false">The licence text is not in the app: you can find it in the LICENSE file of the source code.</string>
+    <string name="d_close" formatted="false">Close</string>
 </resources>

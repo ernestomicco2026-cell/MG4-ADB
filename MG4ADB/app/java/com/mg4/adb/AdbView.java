@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.adb;
 
 import android.content.Context;
@@ -15,12 +17,17 @@ import java.util.Locale;
  * Schermata di MG4 ADB disegnata a mano su 1920×720 (scalata allo schermo), palette MG4 giorno/notte:
  * una pagina sola (stato USB e Wi-Fi, i due interruttori, indirizzo e porta, avviso) e le impostazioni sul modello del
  * launcher (menu a sinistra con le sezioni e la versione in fondo, voci in riquadri, interruttori a destra).
- * X e ingranaggio uguali al launcher SWI68: X = cerchio 64 (chip) con ic_close 30 (SettingsView), ingranaggio =
- * riquadro 60 arrotondato 18 (pannello) con ic_gear 28 (AppsView).
+ * X e ingranaggio secondo la regola comune delle app MG4 (19/12): nella schermata principale TASTO GRANDE (riquadro 72,
+ * angoli 22, fondo chip; X grande di MG4 Clima 54×40 e ic_gear del launcher 40×40, colore sub), X a 40 dal bordo alto
+ * e destro e ingranaggio a sinistra con 16 di spazio; nelle impostazioni e nelle pagine sopra TASTO PICCOLO (cerchio 64,
+ * fondo chip, ic_close del launcher 30, colore text).
  */
 final class AdbView extends View {
     static final int W = 1920, H = 720;
     private static final float RL = 505, RR = 1856;
+    /** Regola X e ingranaggio: tasto grande e tasto piccolo (misure in px su 1920×720), usate anche da verifica.tasti. */
+    static final int BIG = 72, BIG_R = 22, BIG_TOP = 40, X_LEFT = W - 40 - BIG, GEAR_LEFT = X_LEFT - 16 - BIG,
+            X_W = 54, X_H = 40, GEAR_ICON = 40, SMALL = 64, SMALL_ICON = 30;
 
     interface Host {
         void close();
@@ -30,6 +37,9 @@ final class AdbView extends View {
         void wifi(boolean on);
 
         void uninstall();
+
+        /** Testo completo della licenza (schermata scorrevole). */
+        void licenceText();
     }
 
     private static final class Zone {
@@ -60,6 +70,8 @@ final class AdbView extends View {
 
     boolean settings;
     private int sec = 1;
+    /** Pagina «Licenza» aperta sopra le impostazioni. */
+    boolean licence;
     static final int SEC_LOOK = 0, SEC_SYSTEM = 1;
 
     // finestra (una alla volta)
@@ -104,7 +116,8 @@ final class AdbView extends View {
         canvas.translate(offX, offY);
         canvas.scale(scale, scale);
         ui.c = canvas;
-        if (settings) settingsPage();
+        if (licence) licencePage();
+        else if (settings) settingsPage();
         else mainPage();
         overlays();
         canvas.restore();
@@ -116,11 +129,11 @@ final class AdbView extends View {
         ui.text(L.s(R.string.app_name), 56, 92, 40, ui.text, Ui.REG);
         String sw = Model.software();
         ui.textFit(Model.label(Model.get(ctx)) + (sw.isEmpty() ? "" : " · " + sw), 56, 130, 22, 1300, ui.sub, Ui.REG);
-        gearButton(W - 40 - 64 - 20 - 60, 44, () -> {
+        bigButton("gear", GEAR_LEFT, () -> {
             settings = true;
             invalidate();
         });
-        closeButton(W - 40 - 64, 42, host::close);
+        bigButton("close_big", X_LEFT, host::close);
 
         if (st == null) {
             ui.textC(L.s(R.string.m_reading), W / 2f, 360, 30, ui.sub, Ui.REG);
@@ -175,7 +188,7 @@ final class AdbView extends View {
         boolean on = st.wifiOn;
         boolean shown = pending == 2 ? pendingOn : on;
         cardHead(l, t, r, "wifi", R.string.m_wifi_title, on, shown, () -> host.wifi(!shown));
-        int port = on ? st.wifiPort : Store.port(ctx);
+        int port = on ? st.wifiPort : Store.PORT;   // 0.1.3: porta fissa, solo testo
         String addr = (st.ip == null ? "—" : st.ip) + ":" + port;
         float y = t + 180;
         ui.textFit(addr, l + 40, y, 50, r - l - 80, on ? ui.text : ui.sub, Ui.LIGHT);
@@ -186,46 +199,7 @@ final class AdbView extends View {
         String g = gear == null ? L.s(R.string.m_gear_reading) : !gear.known ? L.s(R.string.m_gear_unknown)
                 : gear.parked ? L.s(R.string.m_gear_p) : L.s(R.string.m_gear_not_p);
         ui.textFit(L.s(R.string.m_wifi_rule) + " · " + g, l + 40, y, 21, r - l - 80, ui.sub, Ui.REG);
-        // porta: modificabile solo con il Wi-Fi spento
-        y += 22;
-        boolean edit = !on && pending == 0;
-        ui.text(L.s(R.string.m_port), l + 40, y + 42, 24, ui.sub, Ui.REG);
-        float px = l + 40 + ui.width(L.s(R.string.m_port), 24, Ui.REG) + 24;
-        step("−", px, y, edit);
-        ui.rect(px + 72, y, px + 72 + 132, y + 60, 14, ui.chip);
-        ui.textC(String.valueOf(Store.port(ctx)), px + 72 + 66, y + 40, 28, edit ? ui.text : ui.sub, Ui.MED);
-        step("+", px + 212, y, edit);
-        boolean isDef = Store.port(ctx) == Store.DEFAULT_PORT;
-        String reset = L.f(R.string.m_port_reset, Store.DEFAULT_PORT);
-        float rw = ui.width(reset, 22, Ui.REG) + 48;
-        if (!isDef) {
-            ui.button(reset, px + 292, y, rw, 60, false, edit);
-        }
-        if (edit) {
-            zones.add(new Zone(px - 6, y - 6, px + 66, y + 66, () -> port(-1)));
-            zones.add(new Zone(px + 206, y - 6, px + 278, y + 66, () -> port(+1)));
-            if (!isDef) zones.add(new Zone(px + 292, y, px + 292 + rw, y + 60, () -> {
-                Store.setPort(ctx, Store.DEFAULT_PORT);
-                invalidate();
-            }));
-        } else if (on) {
-            zones.add(new Zone(px, y, px + 292 + rw, y + 60, () -> banner(L.s(R.string.m_port_locked))));
-        }
         lastLine(l, b, r, pending == 2 ? L.s(R.string.m_checking) : wifiLast);
-    }
-
-    /** Pulsante − / + della porta, fondo chip (si vede sul riquadro bianco). */
-    private void step(String label, float l, float t, boolean enabled) {
-        ui.rect(l, t, l + 60, t + 60, 14, ui.chip);
-        ui.textC(label, l + 30, t + 41, 32, enabled ? ui.text : ui.sub, Ui.MED);
-    }
-
-    private void port(int d) {
-        int p = Store.port(ctx) + d;
-        if (p < 1024) p = 65535;
-        if (p > 65535) p = 1024;
-        Store.setPort(ctx, p);
-        invalidate();
     }
 
     private void lastLine(float l, float b, float r, String text) {
@@ -233,20 +207,22 @@ final class AdbView extends View {
         ui.textFit(text, l + 40, b - 26, 21, r - l - 80, ui.sub, Ui.REG);
     }
 
-    // ---- pulsanti come il launcher SWI68 ---------------------------------------------------------------------------
+    // ---- tasti X e ingranaggio (regola comune delle app MG4) ----------------------------------------------------------
 
-    /** X del launcher (SettingsView): cerchio 64, fondo chip, ic_close 30 colore testo. */
+    /** TASTO PICCOLO: cerchio 64, fondo chip, ic_close del launcher 30 colore text (impostazioni, pagine sopra). */
     private void closeButton(float l, float t, Runnable r) {
-        ui.circle(l + 32, t + 32, 32, ui.chip);
-        ui.icon("close", l + 32, t + 32, 30, ui.text);
-        zones.add(new Zone(l - 12, t - 12, l + 76, t + 76, r));
+        ui.circle(l + SMALL / 2f, t + SMALL / 2f, SMALL / 2f, ui.chip);
+        ui.icon("close", l + SMALL / 2f, t + SMALL / 2f, SMALL_ICON, ui.text);
+        zones.add(new Zone(l - 12, t - 12, l + SMALL + 12, t + SMALL + 12, r));
     }
 
-    /** Ingranaggio del launcher (AppsView): riquadro 60 arrotondato 18, fondo pannello, ic_gear 28 colore testo. */
-    private void gearButton(float l, float t, Runnable r) {
-        ui.rect(l, t, l + 60, t + 60, 18, ui.panel);
-        ui.icon("gear", l + 30, t + 30, 28, ui.text);
-        zones.add(new Zone(l - 10, t - 10, l + 70, t + 70, r));
+    /** TASTO GRANDE: riquadro 72, angoli 22, fondo chip; X grande 54×40 o ingranaggio 40×40, colore sub. */
+    private void bigButton(String icon, float l, Runnable r) {
+        float t = BIG_TOP;
+        ui.rect(l, t, l + BIG, t + BIG, BIG_R, ui.chip);
+        if ("gear".equals(icon)) ui.icon(icon, l + BIG / 2f, t + BIG / 2f, GEAR_ICON, ui.sub);
+        else ui.iconBox(icon, l + (BIG - X_W) / 2f, t + (BIG - X_H) / 2f, X_W, X_H, ui.sub);
+        zones.add(new Zone(l - 8, t - 8, l + BIG + 8, t + BIG + 8, r));
     }
 
     // ---- impostazioni ----------------------------------------------------------------------------------------------
@@ -326,8 +302,8 @@ final class AdbView extends View {
     }
 
     private float rowButton(float top, float h, String label, boolean enabled, boolean danger, Runnable r, float right) {
-        float w = Math.max(170, ui.width(label, 24, Ui.REG) + 56);
-        ui.choice(label, right - w, top + (h - 60) / 2, w, 60, false, enabled, danger);
+        float w = Math.max(170, ui.width(label, 24, Ui.REG) + 56), bh = Math.min(60, h - 8);
+        ui.choice(label, right - w, top + (h - bh) / 2, w, bh, false, enabled, danger);
         if (enabled) zones.add(new Zone(right - w, top, right, top + h, r));
         return right - w;
     }
@@ -368,7 +344,7 @@ final class AdbView extends View {
     }
 
     private void secSystem() {
-        final float h = 72;
+        final float h = 62;   // 0.1.3: 62 invece di 72, per far stare la voce Licenza
         Updater u = Updater.get(ctx);
         float top = group(112, R.string.g_upd_log, 3, h);
         line2(top, h, L.f(R.string.s_version, BuildInfo.version(ctx)), updateState(), 980);
@@ -418,10 +394,41 @@ final class AdbView extends View {
                     banner(e == null ? L.s(R.string.s_keys_done) : L.f(R.string.s_keys_failed, e));
                 }, null), RR - 28);
 
-        float g3 = group(g2 + 2 * h + 14, R.string.g_uninstall, 1, h);
-        line2(g3, h, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub), 980);
-        rowButton(g3, h, L.s(R.string.s_uninstall_btn), true, true, () -> dialog(L.s(R.string.d_uninstall_title),
+        float g3 = group(g2 + 2 * h + 14, R.string.g_app, 2, h);
+        line2(g3, h, L.s(R.string.s_licence), L.s(R.string.s_licence_sub), 980);
+        rowButton(g3, h, L.s(R.string.s_licence_btn), true, false, () -> {
+            licence = true;
+            invalidate();
+        }, RR - 28);
+        line2(g3 + h, h, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub), 980);
+        rowButton(g3 + h, h, L.s(R.string.s_uninstall_btn), true, true, () -> dialog(L.s(R.string.d_uninstall_title),
                 L.s(R.string.d_uninstall_text), L.s(R.string.d_cancel), L.s(R.string.s_uninstall_btn), true, host::uninstall, null), RR - 28);
+    }
+
+    // ---- licenza (Impostazioni → Sistema → Licenza) -----------------------------------------------------------------
+
+    static final String SOURCE = "https://github.com/ernestomicco2026-cell/MG4-ADB";
+
+    private void licencePage() {
+        ui.panel(20, 20, 1900, 700);
+        ui.text(L.s(R.string.l_title), 56, 92, 38, ui.text, Ui.REG);
+        closeButton(1824 - 32, 86 - 32, () -> {
+            licence = false;
+            invalidate();
+        });
+        float x = 56, w = 1500, y = 160;
+        y = ui.wrap(L.f(R.string.l_copyright, L.s(R.string.app_name)), x, y, 28, w, 38, ui.text, Ui.MED) + 8;
+        y = ui.wrap(L.s(R.string.l_free), x, y, 24, w, 34, ui.text, Ui.REG);
+        y = ui.wrap(L.s(R.string.l_warranty), x, y, 24, w, 34, ui.text, Ui.REG) + 8;
+        y = ui.wrap(L.f(R.string.l_source, SOURCE), x, y, 22, w, 32, ui.sub, Ui.REG) + 16;
+        String btn = L.s(R.string.l_read);
+        float bw = ui.width(btn, 24, Ui.REG) + 64;
+        ui.button(btn, x, y, bw, 64, false, true);
+        zones.add(new Zone(x, y, x + bw, y + 64, host::licenceText));
+        y += 64 + 44;
+        ui.text(L.s(R.string.l_third).toUpperCase(L.locale()), x, y, 19, ui.sub, Ui.MED);
+        y = ui.wrap(L.s(R.string.l_third_adbutil), x, y + 34, 22, w, 32, ui.text, Ui.REG);
+        ui.wrap(L.s(R.string.l_marks), x, y, 22, w, 32, ui.sub, Ui.REG);
     }
 
     // ---- finestre --------------------------------------------------------------------------------------------------
@@ -451,6 +458,11 @@ final class AdbView extends View {
             Runnable c = dlgCancel;
             closeDialog();
             if (c != null) c.run();
+            invalidate();
+            return true;
+        }
+        if (licence) {
+            licence = false;
             invalidate();
             return true;
         }

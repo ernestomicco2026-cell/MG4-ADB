@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.adb;
 
 import android.app.Activity;
@@ -24,6 +26,9 @@ public final class AdbActivity extends Activity implements AdbView.Host {
             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
 
     private AdbView view;
+    private android.widget.FrameLayout root;
+    /** Testo completo della licenza (sopra la schermata), null se chiuso. */
+    private View licView;
     private final Handler main = new Handler(Looper.getMainLooper());
     private Handler bg;
     private boolean resumed;
@@ -60,7 +65,9 @@ public final class AdbActivity extends Activity implements AdbView.Host {
         t.start();
         bg = new Handler(t.getLooper());
         view = new AdbView(this, this);
-        setContentView(view);
+        root = new android.widget.FrameLayout(this);
+        root.addView(view);
+        setContentView(root);
         Tema.start(this);
         Tema.listener = () -> {
             if (view != null) view.setDay(Tema.isDay(this));
@@ -125,6 +132,10 @@ public final class AdbActivity extends Activity implements AdbView.Host {
 
     @Override
     public void onBackPressed() {
+        if (licView != null) {
+            closeLicenceText();
+            return;
+        }
         if (view.back()) return;
         close();
     }
@@ -132,6 +143,22 @@ public final class AdbActivity extends Activity implements AdbView.Host {
     @Override
     public void close() {
         finish();
+    }
+
+    // ---- licenza: testo completo (LICENSE e licenses/ copiati nell'APK da build.sh), scorrevole, X piccola ----------
+
+    @Override
+    public void licenceText() {
+        if (licView != null) return;
+        licView = LicenzaTesto.create(this, Tema.isDay(this), this::closeLicenceText);
+        root.addView(licView);
+        Store.event(this, "licenza: testo completo aperto");
+    }
+
+    private void closeLicenceText() {
+        if (licView == null) return;
+        root.removeView(licView);
+        licView = null;
     }
 
     // ---- comandi (sempre da un tocco dell'utente) ---------------------------------------------------------------
@@ -181,7 +208,7 @@ public final class AdbActivity extends Activity implements AdbView.Host {
             bg.post(() -> Chiavi.sync(this));
         };
         if (what == 1) a.usbAsync(on, "schermata", done);
-        else a.wifiAsync(on, Store.port(this), "schermata", done);
+        else a.wifiAsync(on, Store.PORT, "schermata", done);
     }
 
     /** Disinstalla: prima tutto spento come in origine, poi la disinstallazione (solo se lo spegnimento è confermato). */

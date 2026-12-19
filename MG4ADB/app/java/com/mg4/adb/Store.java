@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.adb;
 
 import android.content.Context;
@@ -19,8 +21,8 @@ import java.util.UUID;
  */
 final class Store {
     static final String TAG = "MG4ADB";
-    /** Porta di serie dell'ADB via Wi-Fi. */
-    static final int DEFAULT_PORT = 5555;
+    /** Porta dell'ADB via Wi-Fi: fissa dalla 0.1.3 (non si sceglie più). */
+    static final int PORT = 5555;
 
     private Store() {
     }
@@ -48,13 +50,24 @@ final class Store {
         sp(c).edit().putBoolean("vuoleWifi", v).commit();
     }
 
-    static int port(Context c) {
-        int p = sp(c).getInt("porta", DEFAULT_PORT);
-        return p >= 1024 && p <= 65535 ? p : DEFAULT_PORT;
+    /**
+     * 0.1.3: la porta non si sceglie più. Se ne era salvata una la toglie (una volta sola) e, se non era 5555, scrive
+     * «porta: riportata a 5555 da …». Se l'ADB Wi-Fi è acceso su un'altra porta lo rimette su 5555 Adb.reconcile, solo
+     * con la leva in P come ogni comando.
+     */
+    static void migratePort(Context c) {
+        SharedPreferences s = sp(c);
+        if (!s.contains("porta")) return;
+        Object old = s.getAll().get("porta");
+        s.edit().remove("porta").commit();
+        String line = portReset(old);
+        if (line != null) event(c, line);
     }
 
-    static void setPort(Context c, int p) {
-        sp(c).edit().putInt("porta", p).commit();
+    /** Riga di log per la porta salvata (senza Android, provata in prove/ProvePorta); null se non serve. */
+    static String portReset(Object old) {
+        if (old == null || Integer.valueOf(PORT).equals(old)) return null;
+        return "porta: riportata a " + PORT + " da " + old;
     }
 
     // ---- valori originali (prima della prima accensione), per rimettere tutto com'era --------------------------------
@@ -229,7 +242,7 @@ final class Store {
         sb.append("lingua: ").append(language(c)).append(" · tema = ").append(Tema.stateText(c)).append('\n');
         sb.append("stato: ").append(Adb.get(c).stateLine()).append('\n');
         sb.append("scelte: usb ").append(wantUsb(c) ? "acceso" : "spento").append(" · wifi ")
-                .append(wantWifi(c) ? "acceso" : "spento").append(" · porta ").append(port(c)).append('\n');
+                .append(wantWifi(c) ? "acceso" : "spento").append(" · porta ").append(PORT).append('\n');
         sb.append("conferma del computer: ").append(Chiavi.state()).append('\n');
         sb.append("ultima verifica: ").append(lastCheck(c).isEmpty() ? "mai fatta" : lastCheck(c)).append('\n');
         sb.append("aggiornamenti: ").append(Updater.get(c).autoState()).append('\n');

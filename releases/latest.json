@@ -1,7 +1,7 @@
 {
-  "version": "0.1.2",
-  "apk": "releases/MG4ADB-0.1.2.apk",
-  "size": 160991,
-  "sha256": "06df0347504687a993ac786aa2c7c4405f7f189bcc6a5f8217ae4107cdf4b211",
-  "notes": "Leva del cambio: il registro riporta sempre il valore ricevuto dall'auto, compresa la risposta vuota. Leva del cambio: prima della marcia si leggono accensione e stato READY; con l'auto spenta o il servizio non pronto la lettura risulta «non disponibile». Leva del cambio: i codici diversi da P, R, N e D non sono considerati validi e l'ADB via Wi-Fi resta spento. Controllo funzioni: con l'auto spenta la verifica del Wi-Fi non segnala più un errore."
+  "version": "0.1.3",
+  "apk": "releases/MG4ADB-0.1.3.apk",
+  "size": 185855,
+  "sha256": "e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
+  "notes": "ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555. Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore. Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4. Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet. Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager."
 }

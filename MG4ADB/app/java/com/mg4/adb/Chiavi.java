@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.adb;
 
 import android.content.Context;
@@ -37,6 +39,8 @@ final class Chiavi {
     private static volatile Thread reader;
     private static volatile Process proc;
     private static volatile String state = "spenta";
+    /** 0.1.3: cresce a ogni stop(); un ascolto partito prima di uno stop sa così che è stato fermato apposta. */
+    private static volatile int gen;
     /** La schermata, per ridisegnarsi quando arriva una richiesta. */
     static volatile Runnable onRequest;
 
@@ -77,26 +81,36 @@ final class Chiavi {
         if (reader != null && reader.isAlive()) return;
         Context ctx = c.getApplicationContext();
         final long from = System.currentTimeMillis() - 3000;
-        Thread t = new Thread(() -> readLog(ctx, from), "mg4-adb-chiavi");
+        final int my = gen;
+        Thread t = new Thread(() -> readLog(ctx, from, my), "mg4-adb-chiavi");
         t.setDaemon(true);
         reader = t;
         t.start();
     }
 
     static synchronized void stop() {
+        gen++;   // prima di distruggere il processo: chi legge vede che lo stop è voluto
         Process p = proc;
-        if (p != null) p.destroy();
         proc = null;
         reader = null;
         state = "spenta";
+        if (p != null) p.destroy();
     }
 
-    private static void readLog(Context ctx, long from) {
+    private static void readLog(Context ctx, long from, int my) {
+        Process p = null;
+        Throwable err = null;
         try {
-            Process p = new ProcessBuilder("logcat", "-b", "system", "-v", "epoch", "-T", "1", "-s", TAG + ":D")
+            p = new ProcessBuilder("logcat", "-b", "system", "-v", "epoch", "-T", "1", "-s", TAG + ":D")
                     .redirectErrorStream(true).start();
-            proc = p;
-            state = "in ascolto";
+            synchronized (Chiavi.class) {
+                if (gen != my) {   // fermato mentre partiva
+                    p.destroy();
+                    return;
+                }
+                proc = p;
+                state = "in ascolto";
+            }
             Store.event(ctx, "chiavi: ascolto della conferma del computer avviato");
             try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
                 String line;
@@ -112,11 +126,28 @@ final class Chiavi {
                     show(ctx);
                 }
             }
-            state = "terminata";
         } catch (Throwable e) {
-            state = "non disponibile (" + e.getClass().getSimpleName() + ")";
-            Store.event(ctx, "chiavi: ascolto non riuscito " + e.getClass().getSimpleName());
+            err = e;
         }
+        String[] out = fine(gen != my, err);
+        synchronized (Chiavi.class) {
+            if (out[0] != null && gen == my) {   // un ascolto fermato non tocca lo stato (stop() l'ha già messo «spenta»)
+                state = out[0];
+                if (proc == p) proc = null;
+            }
+        }
+        Store.event(ctx, out[1]);
+    }
+
+    /**
+     * Come finisce l'ascolto (senza Android, provato in prove/ProveChiavi): {stato nuovo o null, riga di log}.
+     * Fermato apposta (ADB spento o schermata): «ascolto fermato», lo stato resta «spenta» (null = non si tocca).
+     * Altrimenti è un errore vero: «ascolto non riuscito <errore>», anche quando il registro si chiude da solo.
+     */
+    static String[] fine(boolean stopped, Throwable e) {
+        if (stopped) return new String[]{null, "chiavi: ascolto fermato"};
+        if (e == null) return new String[]{"terminata", "chiavi: ascolto non riuscito (registro chiuso da solo)"};
+        return new String[]{"non disponibile (" + e.getClass().getSimpleName() + ")", "chiavi: ascolto non riuscito " + e.getClass().getSimpleName()};
     }
 
     private static double epoch(String line) {
@@ -219,6 +250,11 @@ final class Chiavi {
         } catch (Throwable e) {
             log = "registro non leggibile (" + e.getClass().getSimpleName() + ")";
         }
-        return usb + " · " + log + " · ascolto " + state;
+        // 0.1.3: con l'ADB spento l'ascolto deve essere «spenta» (un ascolto fermato non è un errore)
+        Adb.Stato st = Adb.get(ctx).read();
+        String now = state;
+        String ascolto = st.usbOn || st.wifiOn ? "ascolto " + now
+                : ("spenta".equals(now) ? Verifiche.SI : Verifiche.NO) + " ascolto con l'ADB spento: " + now;
+        return usb + " · " + log + " · " + ascolto;
     }
 }

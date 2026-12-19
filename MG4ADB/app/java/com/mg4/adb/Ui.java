@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 package com.mg4.adb;
 
 import android.graphics.Bitmap;
@@ -294,6 +296,7 @@ final class Ui {
             case "wifi": id = R.drawable.ic_wifi; break;
             case "gear": id = R.drawable.ic_gear; break;
             case "close": id = R.drawable.ic_close; break;
+            case "close_big": id = R.drawable.ic_close_big; break;
             case "check": id = R.drawable.ic_check; break;
             case "info": id = R.drawable.ic_info; break;
             case "palette": id = R.drawable.ic_palette; break;

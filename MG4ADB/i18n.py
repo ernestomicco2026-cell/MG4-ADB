@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 2026 ernestomicco2026-cell e gli autori dei contributi
 """Genera app/res/values*/strings.xml di MG4 ADB in 8 lingue (come MG4 Energia e il launcher MG4).
 
 Ogni voce: chiave -> (it, en, es, de, pt, fr, tr, pl). L'inglese è la lingua di riserva (cartella values/).
@@ -56,9 +58,6 @@ S = {
                 "Wi-Fi ağı yok: aracı bir Wi-Fi ağına bağla ya da hotspot'unu aç",
                 "Brak sieci Wi-Fi: połącz auto z Wi-Fi albo włącz jego hotspot"),
     "m_hotspot": ("hotspot dell'auto", "car hotspot", "punto de acceso del coche", "Hotspot des Autos", "hotspot do carro", "point d'accès de la voiture", "araç hotspot'u", "hotspot auta"),
-    "m_port": ("Porta", "Port", "Puerto", "Port", "Porta", "Port", "Port", "Port"),
-    "m_port_reset": ("Torna a %1$d", "Back to %1$d", "Volver a %1$d", "Zurück auf %1$d", "Voltar a %1$d", "Revenir à %1$d", "%1$d'e dön", "Wróć do %1$d"),
-    "m_port_locked": ("Per cambiare la porta spegni prima l'ADB via Wi-Fi", "Turn ADB over Wi-Fi off first to change the port", "Apaga primero el ADB por Wi-Fi para cambiar el puerto", "Schalte zuerst ADB über WLAN aus, um den Port zu ändern", "Desliga primeiro o ADB por Wi-Fi para mudar a porta", "Désactive d'abord l'ADB par Wi-Fi pour changer le port", "Portu değiştirmek için önce Wi-Fi üzerinden ADB'yi kapat", "Aby zmienić port, najpierw wyłącz ADB przez Wi-Fi"),
     "m_wifi_rule": ("Si accende solo con la leva in P", "Turns on only with the lever in P", "Solo se enciende con la palanca en P", "Lässt sich nur in P einschalten", "Só liga com a alavanca em P", "S'active uniquement levier en P", "Yalnızca vites P'deyken açılır", "Włącza się tylko z dźwignią w P"),
     "m_gear_p": ("leva in P", "lever in P", "palanca en P", "Hebel in P", "alavanca em P", "levier en P", "vites P'de", "dźwignia w P"),
     "m_gear_not_p": ("leva non in P", "lever not in P", "palanca fuera de P", "Hebel nicht in P", "alavanca fora de P", "levier pas en P", "vites P'de değil", "dźwignia nie w P"),
@@ -102,7 +101,6 @@ S = {
     "e_refused": ("Il sistema ha rifiutato il comando (%1$s)", "The system refused the command (%1$s)", "El sistema rechazó el comando (%1$s)", "Das System hat den Befehl abgelehnt (%1$s)", "O sistema recusou o comando (%1$s)", "Le système a refusé la commande (%1$s)", "Sistem komutu reddetti (%1$s)", "System odrzucił polecenie (%1$s)"),
     "e_not_park": ("Metti la leva in P", "Put the lever in P", "Pon la palanca en P", "Hebel auf P stellen", "Põe a alavanca em P", "Mets le levier en P", "Vitesi P'ye al", "Ustaw dźwignię w P"),
     "e_gear_unknown": ("Non riesco a leggere la leva: l'ADB via Wi-Fi resta spento", "I cannot read the lever: ADB over Wi-Fi stays off", "No consigo leer la palanca: el ADB por Wi-Fi sigue apagado", "Hebel nicht lesbar: ADB über WLAN bleibt aus", "Não consigo ler a alavanca: o ADB por Wi-Fi fica desligado", "Impossible de lire le levier : l'ADB par Wi-Fi reste désactivé", "Vites okunamıyor: Wi-Fi üzerinden ADB kapalı kalıyor", "Nie mogę odczytać dźwigni: ADB przez Wi-Fi zostaje wyłączone"),
-    "e_bad_port": ("Porta non valida", "Invalid port", "Puerto no válido", "Ungültiger Port", "Porta inválida", "Port non valide", "Geçersiz port", "Nieprawidłowy port"),
     "e_usb_unavailable": ("ADB via USB non disponibile su questo software", "ADB over USB is not available on this software", "ADB por USB no disponible en este software", "ADB über USB auf dieser Software nicht verfügbar", "ADB por USB não disponível neste software", "ADB par USB indisponible sur ce logiciel", "Bu yazılımda USB üzerinden ADB yok", "ADB przez USB niedostępne w tym oprogramowaniu"),
     "e_wifi_unavailable": ("ADB via Wi-Fi non disponibile su questo software", "ADB over Wi-Fi is not available on this software", "ADB por Wi-Fi no disponible en este software", "ADB über WLAN auf dieser Software nicht verfügbar", "ADB por Wi-Fi não disponível neste software", "ADB par Wi-Fi indisponible sur ce logiciel", "Bu yazılımda Wi-Fi üzerinden ADB yok", "ADB przez Wi-Fi niedostępne w tym oprogramowaniu"),
     "e_usb_on_ok": ("ADB via USB acceso e verificato", "ADB over USB on and verified", "ADB por USB encendido y verificado", "ADB über USB ein und geprüft", "ADB por USB ligado e verificado", "ADB par USB activé et vérifié", "USB üzerinden ADB açık ve doğrulandı", "ADB przez USB włączone i sprawdzone"),
@@ -181,7 +179,6 @@ S = {
     'd_cancel': ('Annulla', 'Cancel', 'Cancelar', 'Abbrechen', 'Cancelar', 'Annuler', 'İptal', 'Anuluj'),
     'g_lang': ('Lingua', 'Language', 'Idioma', 'Sprache', 'Idioma', 'Langue', 'Dil', 'Język'),
     'g_theme': ('Tema', 'Theme', 'Tema', 'Design', 'Tema', 'Thème', 'Tema', 'Motyw'),
-    'g_uninstall': ('Disinstalla', 'Uninstall', 'Desinstalar', 'Deinstallieren', 'Desinstalar', 'Désinstaller', 'Kaldır', 'Odinstaluj'),
     'g_upd_log': ('Aggiornamenti e log', 'Updates and logs', 'Actualizaciones y registros', 'Updates und Logs', 'Atualizações e registos', 'Mises à jour et journaux', 'Güncellemeler ve kayıtlar', 'Aktualizacje i logi'),
     'n_download': ('Scarica', 'Download', 'Descargar', 'Herunterladen', 'Descarregar', 'Télécharger', 'İndir', 'Pobierz'),
     'n_later': ('Più tardi', 'Later', 'Más tarde', 'Später', 'Mais tarde', 'Plus tard', 'Sonra', 'Później'),
@@ -218,6 +215,38 @@ S = {
     'u_paused_data': ('In pausa con la connessione dati (%1$s di %2$s MB)', 'Paused on the data connection (%1$s of %2$s MB)', 'En pausa con la conexión de datos (%1$s de %2$s MB)', 'Pausiert bei Datenverbindung (%1$s von %2$s MB)', 'Em pausa com a ligação de dados (%1$s de %2$s MB)', 'En pause sur la connexion de données (%1$s sur %2$s Mo)', 'Veri bağlantısında duraklatıldı (%1$s / %2$s MB)', 'Wstrzymane na połączeniu danych (%1$s z %2$s MB)'),
     'u_updated': ('Aggiornata', 'Updated', 'Actualizada', 'Aktualisiert', 'Atualizada', 'Mise à jour faite', 'Güncellendi', 'Zaktualizowano'),
     'u_wait_data': ("Connessione dati: aspetto l'ok o il Wi-Fi (%1$s MB)", 'Data connection: waiting for your OK or Wi-Fi (%1$s MB)', 'Conexión de datos: espero el OK o el Wi-Fi (%1$s MB)', 'Datenverbindung: warte auf OK oder WLAN (%1$s MB)', 'Ligação de dados: espero o OK ou o Wi-Fi (%1$s MB)', "Connexion de données : j'attends l'accord ou le Wi-Fi (%1$s Mo)", 'Veri bağlantısı: onay ya da Wi-Fi bekleniyor (%1$s MB)', 'Połączenie danych: czekam na zgodę lub Wi-Fi (%1$s MB)'),
+
+    # ---- licenza (0.1.3)
+    "g_app": ("App", "App", "Aplicación", "App", "App", "Application", "Uygulama", "Aplikacja"),
+    "s_licence": ("Licenza", "Licence", "Licencia", "Lizenz", "Licença", "Licence", "Lisans", "Licencja"),
+    "s_licence_sub": ("Software libero · GNU GPL-3.0 o successive", "Free software · GNU GPL-3.0 or later", "Software libre · GNU GPL-3.0 o posterior", "Freie Software · GNU GPL-3.0 oder neuer", "Software livre · GNU GPL-3.0 ou posterior", "Logiciel libre · GNU GPL-3.0 ou ultérieure", "Özgür yazılım · GNU GPL-3.0 veya sonrası", "Wolne oprogramowanie · GNU GPL-3.0 lub nowsza"),
+    "s_licence_btn": ("Apri", "Open", "Abrir", "Öffnen", "Abrir", "Ouvrir", "Aç", "Otwórz"),
+    "l_title": ("Licenza", "Licence", "Licencia", "Lizenz", "Licença", "Licence", "Lisans", "Licencja"),
+    "l_copyright": ("%1$s © 2026 ernestomicco2026-cell e gli autori dei contributi", "%1$s © 2026 ernestomicco2026-cell and the contributors", "%1$s © 2026 ernestomicco2026-cell y los autores de las contribuciones", "%1$s © 2026 ernestomicco2026-cell und die Mitwirkenden", "%1$s © 2026 ernestomicco2026-cell e os autores das contribuições", "%1$s © 2026 ernestomicco2026-cell et les auteurs des contributions", "%1$s © 2026 ernestomicco2026-cell ve katkıda bulunanlar", "%1$s © 2026 ernestomicco2026-cell i autorzy wkładów"),
+    "l_free": ("È software libero con licenza GNU GPL-3.0 o successive: si può usare, studiare, modificare e ridistribuire con la stessa licenza.",
+               "It is free software under the GNU GPL-3.0 or later: you can use, study, modify and redistribute it under the same licence.",
+               "Es software libre con licencia GNU GPL-3.0 o posterior: se puede usar, estudiar, modificar y redistribuir con la misma licencia.",
+               "Es ist freie Software unter der GNU GPL-3.0 oder neuer: Sie darf unter derselben Lizenz genutzt, untersucht, verändert und weitergegeben werden.",
+               "É software livre com licença GNU GPL-3.0 ou posterior: pode ser usado, estudado, modificado e redistribuído com a mesma licença.",
+               "C'est un logiciel libre sous licence GNU GPL-3.0 ou ultérieure : on peut l'utiliser, l'étudier, le modifier et le redistribuer sous la même licence.",
+               "GNU GPL-3.0 veya sonrası lisanslı özgür yazılımdır: aynı lisansla kullanılabilir, incelenebilir, değiştirilebilir ve yeniden dağıtılabilir.",
+               "To wolne oprogramowanie na licencji GNU GPL-3.0 lub nowszej: można je używać, badać, zmieniać i rozpowszechniać na tej samej licencji."),
+    "l_warranty": ("È fornita senza alcuna garanzia.", "It comes with no warranty of any kind.", "Se ofrece sin ninguna garantía.", "Sie wird ohne jede Gewährleistung bereitgestellt.", "É fornecida sem qualquer garantia.", "Il est fourni sans aucune garantie.", "Hiçbir garanti olmaksızın sunulur.", "Jest dostarczane bez żadnej gwarancji."),
+    "l_source": ("Codice sorgente: %1$s", "Source code: %1$s", "Código fuente: %1$s", "Quellcode: %1$s", "Código-fonte: %1$s", "Code source : %1$s", "Kaynak kod: %1$s", "Kod źródłowy: %1$s"),
+    "l_read": ("Leggi la licenza completa", "Read the full licence", "Leer la licencia completa", "Vollständige Lizenz lesen", "Ler a licença completa", "Lire la licence complète", "Lisansın tamamını oku", "Przeczytaj pełną licencję"),
+    "l_third": ("Parti di terzi", "Third-party parts", "Partes de terceros", "Teile von Dritten", "Partes de terceiros", "Éléments tiers", "Üçüncü taraf bölümleri", "Elementy stron trzecich"),
+    "l_third_adbutil": ("ADBUtil di lkernan · licenza MIT (idea di partenza: il codice di MG4 ADB è scritto da zero)",
+                        "ADBUtil by lkernan · MIT licence (starting idea: MG4 ADB's code is written from scratch)",
+                        "ADBUtil de lkernan · licencia MIT (idea de partida: el código de MG4 ADB está escrito desde cero)",
+                        "ADBUtil von lkernan · MIT-Lizenz (Ausgangsidee: der Code von MG4 ADB ist von Grund auf neu geschrieben)",
+                        "ADBUtil de lkernan · licença MIT (ideia de partida: o código do MG4 ADB foi escrito de raiz)",
+                        "ADBUtil de lkernan · licence MIT (idée de départ : le code de MG4 ADB est écrit de zéro)",
+                        "lkernan'ın ADBUtil'i · MIT lisansı (çıkış fikri: MG4 ADB'nin kodu sıfırdan yazıldı)",
+                        "ADBUtil autorstwa lkernan · licencja MIT (pomysł wyjściowy: kod MG4 ADB napisano od zera)"),
+    "l_marks": ("I marchi e i loghi MG e SAIC restano dei loro proprietari.", "MG and SAIC trademarks and logos belong to their owners.", "Las marcas y logotipos de MG y SAIC pertenecen a sus propietarios.", "Marken und Logos von MG und SAIC gehören ihren Inhabern.", "As marcas e os logótipos MG e SAIC pertencem aos seus proprietários.", "Les marques et logos MG et SAIC appartiennent à leurs propriétaires.", "MG ve SAIC markaları ve logoları sahiplerine aittir.", "Znaki towarowe i logo MG oraz SAIC należą do ich właścicieli."),
+    "l_full_title": ("Licenza completa (in inglese, come l'originale)", "Full licence", "Licencia completa (en inglés, como el original)", "Vollständige Lizenz (auf Englisch, wie das Original)", "Licença completa (em inglês, como o original)", "Licence complète (en anglais, comme l'original)", "Lisansın tamamı (aslı gibi İngilizce)", "Pełna licencja (po angielsku, jak oryginał)"),
+    "l_missing": ("Il testo della licenza non è nell'app: lo trovi nel file LICENSE del codice sorgente.", "The licence text is not in the app: you can find it in the LICENSE file of the source code.", "El texto de la licencia no está en la app: está en el archivo LICENSE del código fuente.", "Der Lizenztext ist nicht in der App: Du findest ihn in der Datei LICENSE im Quellcode.", "O texto da licença não está na app: está no ficheiro LICENSE do código-fonte.", "Le texte de la licence n'est pas dans l'appli : il se trouve dans le fichier LICENSE du code source.", "Lisans metni uygulamada yok: kaynak koddaki LICENSE dosyasında bulabilirsin.", "Tekstu licencji nie ma w aplikacji: znajdziesz go w pliku LICENSE w kodzie źródłowym."),
+    "d_close": ("Chiudi", "Close", "Cerrar", "Schließen", "Fechar", "Fermer", "Kapat", "Zamknij"),
 }
 
 
