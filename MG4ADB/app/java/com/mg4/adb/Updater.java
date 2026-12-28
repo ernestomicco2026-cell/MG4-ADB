@@ -139,6 +139,16 @@ final class Updater {
                 autoState = base + " · aggiornata";
                 return;
             }
+            // 0.1.4: officina comune: niente aggiornamenti fino alla fine (ripartono da soli con il controllo dopo)
+            if (Officina.active(ctx)) {
+                autoState = base + " · officina attiva: aggiornamento rimandato alla fine (" + Officina.date(Officina.until(ctx)) + ")";
+                return;
+            }
+            // 0.1.4: versione saltata dall'utente in MG4 Store (le obbligatorie non si saltano)
+            if (saltata(skipped(ctx), r.version, mine, r.minima)) {
+                autoState = base + " · versione " + r.version + " saltata in MG4 Store: si propone la successiva";
+                return;
+            }
             if (!busy) last = r;
             // regola di tutte le app MG4 (06/12): in Wi-Fi si scarica e si installa da sola; con i dati prima l'ok (MB)
             if (screenOpen || busy || Adb.get(ctx).busy()) {
@@ -204,6 +214,11 @@ final class Updater {
      */
     void install(Release r, boolean dataOk) {
         if (busy || r == null || r.apk.isEmpty()) return;
+        if (Officina.active(ctx)) {   // 0.1.4: niente aggiornamenti durante l'officina comune, neanche dalla schermata
+            status(L.s(R.string.u_officina), r, false);
+            Store.event(ctx, "aggiornamenti: " + r.version + " rimandata, officina attiva");
+            return;
+        }
         File f = new File(ctx.getCacheDir(), "aggiornamento-" + r.version + ".apk");
         long have = f.isFile() ? f.length() : 0;
         if (!dataOk && Rete.mustAsk(ctx)) {
@@ -336,6 +351,25 @@ final class Updater {
     }
 
     /** Campi di latest.json. Campi in più sono ignorati dalle versioni vecchie. */
+    /** Settings.Global «mg4_salta_<pacchetto>»: versione saltata dall'utente in MG4 Store. */
+    static String skipped(Context c) {
+        try {
+            return android.provider.Settings.Global.getString(c.getContentResolver(), "mg4_salta_" + c.getPackageName());
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    /**
+     * true se la versione è quella saltata in MG4 Store e non è obbligatoria (obbligatoria = l'installata è sotto la
+     * minima). Senza Android: prove/ProveAggiornamenti.
+     */
+    static boolean saltata(String skip, String version, String installed, String minima) {
+        if (skip == null || skip.trim().isEmpty() || !skip.trim().equals(version)) return false;
+        boolean mandatory = minima != null && !minima.isEmpty() && compare(installed, minima) < 0;
+        return !mandatory;
+    }
+
     static Release parse(Context ctx, JSONObject o) {
         Release r = new Release();
         r.version = o.optString("version", "");

@@ -69,8 +69,14 @@ public final class AdbActivity extends Activity implements AdbView.Host {
         root.addView(view);
         setContentView(root);
         Tema.start(this);
+        Officina.start(this);
         Tema.listener = () -> {
             if (view != null) view.setDay(Tema.isDay(this));
+            if (licView != null) {   // 0.1.4: anche il testo della licenza segue il tema, senza chiudersi
+                root.removeView(licView);
+                licView = LicenzaTesto.create(this, Tema.isDay(this), this::closeLicenceText);
+                root.addView(licView);
+            }
         };
         Marcia.get(this).start();
         BootReceiver.schedule(this);

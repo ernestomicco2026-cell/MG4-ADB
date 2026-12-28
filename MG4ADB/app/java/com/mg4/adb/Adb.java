@@ -275,6 +275,7 @@ final class Adb {
         Stato after = read();
         if (e.ok()) Store.setWantUsb(ctx, on);
         else if (!on && !after.usbOn) Store.setWantUsb(ctx, false);
+        if (on && e.ok()) Store.setOfficinaOff(ctx, false);   // 0.1.4: riacceso a mano dopo l'officina
         Store.event(ctx, "adb.usb: " + (on ? "acceso" : "spento") + " · esito " + e.code + " · motivo " + e.motivo
                 + " · chi " + who + " · dopo: " + after.line());
         LogSend.soon(ctx, "comando");
@@ -359,6 +360,7 @@ final class Adb {
         Stato after = read();
         if (e.ok()) Store.setWantWifi(ctx, on);
         else if (!on && !after.wifiOn) Store.setWantWifi(ctx, false);
+        if (on && e.ok()) Store.setOfficinaOff(ctx, false);   // 0.1.4: riacceso a mano dopo l'officina
         Store.event(ctx, "adb.wifi: " + (on ? "acceso" : "spento") + " · porta " + (on ? port : after.wifiPort) + " · esito "
                 + e.code + " · motivo " + e.motivo + " · chi " + who + " · dopo: " + after.line());
         LogSend.soon(ctx, "comando");

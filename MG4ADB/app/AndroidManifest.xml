@@ -42,6 +42,8 @@
 
         <!-- icona per il tema chiaro (regola comune delle app MG4): la leggono launcher, Store e Task Manager -->
         <meta-data android:name="mg4.icona_giorno" android:resource="@drawable/ic_adb_giorno" />
+        <!-- 0.1.4: segue l'officina comune delle app MG4 (Settings.Global mg4_officina_fino); lo Store lo mostra -->
+        <meta-data android:name="mg4.officina_comune" android:value="1" />
 
         <activity
             android:name=".AdbActivity"
@@ -69,7 +71,7 @@
         </service>
 
         <!-- avvio e aggiornamento: rimette lo stato scelto dall'utente. Non esportato: lo raggiunge solo il sistema
-             (stesso uid di sistema), nessun'altra app -->
+             (stesso uid di sistema), nessun'altra app. 0.1.4: riceve anche l'allarme di fine officina (intento esplicito) -->
         <receiver
             android:name=".BootReceiver"
             android:directBootAware="true"

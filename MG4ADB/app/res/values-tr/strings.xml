@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Lisansın tamamı (aslı gibi İngilizce)</string>
     <string name="l_missing" formatted="false">Lisans metni uygulamada yok: kaynak koddaki LICENSE dosyasında bulabilirsin.</string>
     <string name="d_close" formatted="false">Kapat</string>
+    <string name="g_officina" formatted="false">Servis modu (tüm MG4 uygulamaları)</string>
+    <string name="s_officina_off" formatted="false">Kapalı</string>
+    <string name="s_officina_sub" formatted="false">Orijinal MG uygulamalarını geri getirir, tüm MG4 uygulamalarının güncellemelerini ve uyarılarını durdurur.</string>
+    <string name="s_officina_1d" formatted="false">1 gün</string>
+    <string name="s_officina_3d" formatted="false">3 gün</string>
+    <string name="s_officina_7d" formatted="false">7 gün</string>
+    <string name="s_officina_on" formatted="false">Aç</string>
+    <string name="s_officina_until">%1$s %2$s saatine kadar açık</string>
+    <string name="s_officina_end" formatted="false">Bitir</string>
+    <string name="s_officina_store" formatted="false">MG4 Store\'u aç</string>
+    <string name="s_officina_nowrite" formatted="false">MG4 Store\'dan açılır ve bitirilir.</string>
+    <string name="d_officina_title" formatted="false">Tüm MG4 uygulamaları için servis modu açılsın mı?</string>
+    <string name="d_officina_text">%1$s boyunca:\n· orijinal MG uygulamaları geri gelir\n· MG4 uygulamalarından güncelleme ve uyarı gelmez\n· MG4 ADB USB ve Wi-Fi hata ayıklamayı kapatır: sonunda yeniden sen açarsın\nAyarlar → Sistem\'den daha önce bitirilebilir.</string>
+    <string name="m_officina_active">Servis modu %1$s %2$s saatine kadar açık: hata ayıklama kapalı.</string>
+    <string name="m_officina_done" formatted="false">Hata ayıklama servis için kapatıldı. Gerektiğinde elle yeniden aç.</string>
+    <string name="u_officina" formatted="false">Servis modu açık: güncellemeler bitene kadar durdu.</string>
+    <string name="s_theme_launcher" formatted="false">Tema MG4 Launcher\'ı izler</string>
+    <string name="s_theme_launcher_sub" formatted="false">Gündüz ve gece launcher ile birlikte değişir.</string>
 </resources>

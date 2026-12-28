@@ -72,6 +72,12 @@ final class AdbView extends View {
     private int sec = 1;
     /** Pagina «Licenza» aperta sopra le impostazioni. */
     boolean licence;
+    /** 0.1.4: contenuto delle impostazioni scorrevole (la voce officina non stava più nella pagina Sistema). */
+    private float scrollY, maxScroll, downY, downScroll;
+    private boolean dragging;
+    private static final float CLIP_TOP = 112, CLIP_BOTTOM = 700;
+    /** Giorni scelti per la modalità officina (1, 3 o 7). */
+    private int officinaDays = 1;
     static final int SEC_LOOK = 0, SEC_SYSTEM = 1;
 
     // finestra (una alla volta)
@@ -131,6 +137,7 @@ final class AdbView extends View {
         ui.textFit(Model.label(Model.get(ctx)) + (sw.isEmpty() ? "" : " · " + sw), 56, 130, 22, 1300, ui.sub, Ui.REG);
         bigButton("gear", GEAR_LEFT, () -> {
             settings = true;
+            scrollY = 0;
             invalidate();
         });
         bigButton("close_big", X_LEFT, host::close);
@@ -153,10 +160,19 @@ final class AdbView extends View {
             ui.textC(L.s(R.string.m_none_available), W / 2f, top + 220, 30, ui.text, Ui.REG);
             ui.textC(L.s(R.string.m_none_available_sub), W / 2f, top + 264, 22, ui.sub, Ui.REG);
         }
-        // avviso sempre visibile
+        // avviso sempre visibile; 0.1.4: durante e dopo l'officina comune, il messaggio dell'officina al suo posto
         ui.panel(40, 568, 1880, 688);
-        ui.icon("warn", 104, 628, 44, ui.text);
-        ui.wrap(L.s(R.string.m_warning), 150, 618, 25, 1690, 34, ui.text, Ui.REG);
+        String note;
+        if (Officina.active(ctx)) {
+            long end = Officina.until(ctx);
+            note = L.f(R.string.m_officina_active, day(end), time(end));
+        } else if (Store.officinaOff(ctx)) {
+            note = L.s(R.string.m_officina_done);
+        } else {
+            note = null;
+        }
+        ui.icon(note != null ? "info" : "warn", 104, 628, 44, ui.text);
+        ui.wrap(note != null ? note : L.s(R.string.m_warning), 150, 618, 25, 1690, 34, ui.text, Ui.REG);
     }
 
     private void cardHead(float l, float t, float r, String icon, int title, boolean on, boolean shownOn, Runnable toggle) {
@@ -247,10 +263,7 @@ final class AdbView extends View {
             ui.textFit(L.s(SEC_NAMES[i]), 134, top + 40, 26, 290, ui.text, Ui.REG);
             ui.textFit(L.s(SEC_SUBS[i]), 134, top + 68, 18, 290, ui.sub, Ui.REG);
             final int s = i;
-            zones.add(new Zone(44, top, 436, top + 86, () -> {
-                sec = s;
-                invalidate();
-            }));
+            zones.add(new Zone(44, top, 436, top + 86, () -> selectSection(s)));
         }
         // versione in fondo al menu
         ui.rect(44, 606, 436, 676, 20, ui.chip);
@@ -259,18 +272,51 @@ final class AdbView extends View {
         ui.icon(newer || r == null ? "info" : "check", 74, 641, 28, newer ? ui.text : r != null ? ui.battery : ui.sub);
         ui.textFit(L.f(R.string.s_version, BuildInfo.version(ctx)), 102, 636, 22, 320, ui.text, Ui.REG);
         ui.textFit(updateState(), 102, 662, 18, 320, ui.sub, Ui.REG);
-        zones.add(new Zone(44, 606, 436, 676, () -> {
-            sec = SEC_SYSTEM;
-            invalidate();
-        }));
+        zones.add(new Zone(44, 606, 436, 676, () -> selectSection(SEC_SYSTEM)));
 
         ui.text(L.s(SEC_NAMES[sec]), RL, 92, 38, ui.text, Ui.REG);
         closeButton(1824 - 32, 86 - 32, () -> {
             settings = false;
             invalidate();
         });
-        if (sec == SEC_LOOK) secLook();
-        else secSystem();
+        // 0.1.4: sezione scorrevole (trascinando su e giù); i tocchi seguono lo spostamento
+        int z0 = zones.size();
+        ui.c.save();
+        ui.c.clipRect(RL - 30, CLIP_TOP, 1890, CLIP_BOTTOM);
+        ui.c.translate(0, -scrollY);
+        float bottom = sec == SEC_LOOK ? secLook() : secSystem();
+        ui.c.restore();
+        maxScroll = Math.max(0, bottom + 24 - CLIP_BOTTOM);
+        if (scrollY > maxScroll) scrollY = maxScroll;
+        for (int i = zones.size() - 1; i >= z0; i--) {
+            RectF zr = zones.get(i).r;
+            zr.offset(0, -scrollY);
+            if (zr.bottom <= CLIP_TOP || zr.top >= CLIP_BOTTOM) zones.remove(i);
+            else {
+                zr.top = Math.max(zr.top, CLIP_TOP);
+                zr.bottom = Math.min(zr.bottom, CLIP_BOTTOM);
+            }
+        }
+        if (maxScroll > 0) {   // barra di scorrimento sottile a destra
+            float span = CLIP_BOTTOM - CLIP_TOP, bar = Math.max(60, span * span / (span + maxScroll));
+            float y = CLIP_TOP + (span - bar) * (scrollY / maxScroll);
+            ui.rect(1874, y, 1880, y + bar, 3, ui.track);
+        }
+    }
+
+    private void selectSection(int s) {
+        sec = s;
+        scrollY = 0;
+        invalidate();
+    }
+
+    /** Data e ora per l'officina, nella lingua dell'app. */
+    private static String day(long ms) {
+        return new java.text.SimpleDateFormat("EEE d MMM", L.locale()).format(new java.util.Date(ms));
+    }
+
+    private static String time(long ms) {
+        return new java.text.SimpleDateFormat("HH:mm", Locale.US).format(new java.util.Date(ms));
     }
 
     private String updateState() {
@@ -308,12 +354,15 @@ final class AdbView extends View {
         return right - w;
     }
 
-    private void secLook() {
+    private float secLook() {
         float top = group(112, R.string.g_theme, 1, 96);
-        line2(top, 96, L.s(R.string.s_theme), L.s(R.string.s_theme_sub), 700);
+        // 0.1.4: con MG4 Launcher che decide il tema, una riga sola al posto della scelta (che resta salvata)
+        boolean launcher = Tema.followsLauncher(ctx);
+        if (launcher) line2(top, 96, L.s(R.string.s_theme_launcher), L.s(R.string.s_theme_launcher_sub), 1200);
+        else line2(top, 96, L.s(R.string.s_theme), L.s(R.string.s_theme_sub), 700);
         int tm = Store.themeMode(ctx);
         int[] names = {R.string.s_auto, R.string.s_light, R.string.s_dark};
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3 && !launcher; i++) {
             float x = RR - 28 - (3 - i) * 182 + 12;
             ui.choice(L.s(names[i]), x, top + 18, 170, 60, tm == i, true, false);
             final int m = i;
@@ -341,10 +390,11 @@ final class AdbView extends View {
                 invalidate();
             }));
         }
+        return t2 + 96;
     }
 
-    private void secSystem() {
-        final float h = 62;   // 0.1.3: 62 invece di 72, per far stare la voce Licenza
+    private float secSystem() {
+        final float h = 72;   // 0.1.4: di nuovo 72 (la pagina scorre)
         Updater u = Updater.get(ctx);
         float top = group(112, R.string.g_upd_log, 3, h);
         line2(top, h, L.f(R.string.s_version, BuildInfo.version(ctx)), updateState(), 980);
@@ -394,7 +444,12 @@ final class AdbView extends View {
                     banner(e == null ? L.s(R.string.s_keys_done) : L.f(R.string.s_keys_failed, e));
                 }, null), RR - 28);
 
-        float g3 = group(g2 + 2 * h + 14, R.string.g_app, 2, h);
+        // 0.1.4: modalità officina comune, uguale in tutte le app MG4, sopra Licenza e Disinstalla
+        final float ho = 116;
+        float go = group(g2 + 2 * h + 14, R.string.g_officina, 1, ho);
+        officinaRow(go, ho);
+
+        float g3 = group(go + ho + 14, R.string.g_app, 2, h);
         line2(g3, h, L.s(R.string.s_licence), L.s(R.string.s_licence_sub), 980);
         rowButton(g3, h, L.s(R.string.s_licence_btn), true, false, () -> {
             licence = true;
@@ -403,6 +458,65 @@ final class AdbView extends View {
         line2(g3 + h, h, L.s(R.string.s_uninstall), L.s(R.string.s_uninstall_sub), 980);
         rowButton(g3 + h, h, L.s(R.string.s_uninstall_btn), true, true, () -> dialog(L.s(R.string.d_uninstall_title),
                 L.s(R.string.d_uninstall_text), L.s(R.string.d_cancel), L.s(R.string.s_uninstall_btn), true, host::uninstall, null), RR - 28);
+        return g3 + 2 * h;
+    }
+
+    /**
+     * Riquadro «Modalità officina (tutte le app MG4)». Spenta: spiegazione, 1 / 3 / 7 giorni e «Attiva» (con conferma).
+     * Attiva: «Attiva fino al … alle …» e «Termina». Senza permesso di scrivere: solo lo stato e «Apri MG4 Store».
+     */
+    private void officinaRow(float top, float h) {
+        boolean on = Officina.active(ctx), can = Officina.canWrite(ctx);
+        long end = Officina.until(ctx);
+        String title = on ? L.f(R.string.s_officina_until, day(end), time(end)) : L.s(R.string.s_officina_off);
+        ui.textFit(title, RL + 28, top + 42, 26, 640, ui.text, Ui.REG);
+        ui.wrap(L.s(can ? R.string.s_officina_sub : R.string.s_officina_nowrite), RL + 28, top + 74, 20, 640, 26, ui.sub, Ui.REG);
+        if (!can) {
+            rowButton(top, h, L.s(R.string.s_officina_store), true, false, this::openStore, RR - 28);
+            return;
+        }
+        if (on) {
+            rowButton(top, h, L.s(R.string.s_officina_end), true, false, () -> background(() -> Officina.turnOff(ctx)), RR - 28);
+            return;
+        }
+        final int[] days = {1, 3, 7};
+        final int[] names = {R.string.s_officina_1d, R.string.s_officina_3d, R.string.s_officina_7d};
+        float left = rowButton(top, h, L.s(R.string.s_officina_on), true, false, () -> {
+            int d = officinaDays;
+            dialog(L.s(R.string.d_officina_title), L.f(R.string.d_officina_text, L.s(names[d == 1 ? 0 : d == 3 ? 1 : 2])),
+                    L.s(R.string.d_cancel), L.s(R.string.s_officina_on), false, () -> background(() -> Officina.turnOn(ctx, d)), null);
+        }, RR - 28);
+        float bw = 136, gap = 10;
+        for (int i = 0; i < 3; i++) {
+            float x = left - 20 - (3 - i) * bw - (2 - i) * gap;
+            ui.choice(L.s(names[i]), x, top + (h - 60) / 2, bw, 60, officinaDays == days[i], true, false);
+            final int d = days[i];
+            zones.add(new Zone(x, top, x + bw, top + h, () -> {
+                officinaDays = d;
+                invalidate();
+            }));
+        }
+    }
+
+    /** Scrittura dell'officina (e spegnimento del debug) fuori dal thread della schermata. */
+    private void background(Runnable r) {
+        new Thread(() -> {
+            r.run();
+            post(this::invalidate);
+        }, "mg4-adb-officina-comando").start();
+    }
+
+    private void openStore() {
+        try {
+            android.content.Intent i = ctx.getPackageManager().getLaunchIntentForPackage("com.mg4.store");
+            if (i == null) {
+                Store.event(ctx, "officina: MG4 Store non installato");
+                return;
+            }
+            ctx.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Throwable e) {
+            Store.event(ctx, "officina: MG4 Store non aperto " + e.getClass().getSimpleName());
+        }
     }
 
     // ---- licenza (Impostazioni → Sistema → Licenza) -----------------------------------------------------------------
@@ -575,11 +689,24 @@ final class AdbView extends View {
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 down = find(x, y);
+                downY = y;
+                downScroll = scrollY;
+                dragging = false;
+                return true;
+            case MotionEvent.ACTION_MOVE:
+                // 0.1.4: trascinamento della sezione delle impostazioni (solo se il contenuto è più alto della pagina)
+                if (settings && !licence && dlgTitle == null && dlgKey == null && maxScroll > 0 && x > RL - 30
+                        && (dragging || Math.abs(y - downY) > 14)) {
+                    dragging = true;
+                    scrollY = Math.max(0, Math.min(maxScroll, downScroll - (y - downY)));
+                    invalidate();
+                }
                 return true;
             case MotionEvent.ACTION_UP:
-                Zone z = find(x, y);
+                Zone z = dragging ? null : find(x, y);
                 if (z != null && down != null && z.r.equals(down.r)) z.run.run();
                 down = null;
+                dragging = false;
                 return true;
             case MotionEvent.ACTION_CANCEL:
                 down = null;

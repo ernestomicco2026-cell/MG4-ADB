@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Vollständige Lizenz (auf Englisch, wie das Original)</string>
     <string name="l_missing" formatted="false">Der Lizenztext ist nicht in der App: Du findest ihn in der Datei LICENSE im Quellcode.</string>
     <string name="d_close" formatted="false">Schließen</string>
+    <string name="g_officina" formatted="false">Werkstattmodus (alle MG4-Apps)</string>
+    <string name="s_officina_off" formatted="false">Aus</string>
+    <string name="s_officina_sub" formatted="false">Holt die originalen MG-Apps zurück und stoppt Updates und Hinweise aller MG4-Apps.</string>
+    <string name="s_officina_1d" formatted="false">1 Tag</string>
+    <string name="s_officina_3d" formatted="false">3 Tage</string>
+    <string name="s_officina_7d" formatted="false">7 Tage</string>
+    <string name="s_officina_on" formatted="false">Einschalten</string>
+    <string name="s_officina_until">Aktiv bis %1$s um %2$s</string>
+    <string name="s_officina_end" formatted="false">Beenden</string>
+    <string name="s_officina_store" formatted="false">MG4 Store öffnen</string>
+    <string name="s_officina_nowrite" formatted="false">Wird in MG4 Store eingeschaltet und beendet.</string>
+    <string name="d_officina_title" formatted="false">Werkstattmodus für alle MG4-Apps einschalten?</string>
+    <string name="d_officina_text">Für %1$s:\n· die originalen MG-Apps kommen zurück\n· keine Updates und keine Hinweise der MG4-Apps\n· MG4 ADB schaltet das USB- und WLAN-Debugging aus: danach schaltest du es selbst wieder ein\nKann vorher unter Einstellungen → System beendet werden.</string>
+    <string name="m_officina_active">Werkstattmodus aktiv bis %1$s um %2$s: das Debugging ist aus.</string>
+    <string name="m_officina_done" formatted="false">Das Debugging wurde für die Werkstatt ausgeschaltet. Schalte es bei Bedarf von Hand wieder ein.</string>
+    <string name="u_officina" formatted="false">Werkstattmodus aktiv: Updates pausieren bis zum Ende.</string>
+    <string name="s_theme_launcher" formatted="false">Das Design folgt MG4 Launcher</string>
+    <string name="s_theme_launcher_sub" formatted="false">Tag und Nacht wechseln zusammen mit dem Launcher.</string>
 </resources>

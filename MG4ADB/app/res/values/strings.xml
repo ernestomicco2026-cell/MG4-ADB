@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Full licence</string>
     <string name="l_missing" formatted="false">The licence text is not in the app: you can find it in the LICENSE file of the source code.</string>
     <string name="d_close" formatted="false">Close</string>
+    <string name="g_officina" formatted="false">Workshop mode (all MG4 apps)</string>
+    <string name="s_officina_off" formatted="false">Off</string>
+    <string name="s_officina_sub" formatted="false">Brings back the original MG apps and stops updates and alerts of all MG4 apps.</string>
+    <string name="s_officina_1d" formatted="false">1 day</string>
+    <string name="s_officina_3d" formatted="false">3 days</string>
+    <string name="s_officina_7d" formatted="false">7 days</string>
+    <string name="s_officina_on" formatted="false">Turn on</string>
+    <string name="s_officina_until">On until %1$s at %2$s</string>
+    <string name="s_officina_end" formatted="false">End</string>
+    <string name="s_officina_store" formatted="false">Open MG4 Store</string>
+    <string name="s_officina_nowrite" formatted="false">It is turned on and ended from MG4 Store.</string>
+    <string name="d_officina_title" formatted="false">Turn on workshop mode for all MG4 apps?</string>
+    <string name="d_officina_text">For %1$s:\n· the original MG apps come back\n· no updates and no alerts from MG4 apps\n· MG4 ADB turns USB and Wi-Fi debugging off: afterwards you turn it back on\nIt can be ended earlier from Settings → System.</string>
+    <string name="m_officina_active">Workshop mode on until %1$s at %2$s: debugging is off.</string>
+    <string name="m_officina_done" formatted="false">Debugging was turned off for the workshop. Turn it back on by hand when you need it.</string>
+    <string name="u_officina" formatted="false">Workshop mode on: updates are paused until it ends.</string>
+    <string name="s_theme_launcher" formatted="false">The theme follows MG4 Launcher</string>
+    <string name="s_theme_launcher_sub" formatted="false">Day and night change together with the launcher.</string>
 </resources>

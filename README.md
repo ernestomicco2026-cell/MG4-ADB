@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-<a href="releases/MG4ADB-0.1.3.apk"><img alt="Scarica / Download 0.1.3" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.3-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="releases/MG4ADB-0.1.4.apk"><img alt="Scarica / Download 0.1.4" src="https://img.shields.io/badge/Scarica%20%2F%20Download-0.1.4-2ea44f?style=for-the-badge&logo=android&logoColor=white"></a>
 <a href="https://paypal.me/ErnestoMicco?locale.x=it_IT&country.x=IT"><img alt="Sostieni il progetto con PayPal · Support the project with PayPal" src="https://img.shields.io/badge/Sostieni%20%2F%20Support-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white"></a>
 </p>
 
@@ -20,7 +20,7 @@
 > ⚠️ **Compatibilità / Compatibility:** **un unico APK** per **SWI68 SAIC 1.0+**, **SWI69 Color Radio**, **SWI132**,
 > **SWI133** e **DBI68** (mercato turco, famiglia SWI68): il software si riconosce da solo · **one APK** for all of them,
 > the car software is detected by itself.
-> Versione **0.1.3 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.3 ALPHA**: built from
+> Versione **0.1.4 ALPHA**: studiata sui firmware originali, da provare in auto · version **0.1.4 ALPHA**: built from
 > the original firmware, to be tested in the car.
 
 > [!CAUTION]
@@ -50,16 +50,22 @@
 <sub><b>Wi-Fi solo in P</b>: con la leva in un'altra posizione non si accende · <i><b>Wi-Fi only in P</b>: with the lever elsewhere it does not turn on</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/adb-0.1.3-impostazioni-sistema-notte.png" alt="Impostazioni, Sistema · Settings, System" width="100%"><br>
-<sub><b>Sistema</b>: aggiornamenti, log, controlli, Licenza e Disinstalla in rosso · <i><b>System</b>: updates, logs, checks, Licence and red Uninstall</i></sub></td>
+<td width="50%" valign="top"><img src="docs/adb-0.1.4-officina-spenta-notte.png" alt="Impostazioni, Sistema · Settings, System" width="100%"><br>
+<sub><b>Sistema</b>: controlli, modalità officina di tutte le app MG4, Licenza e Disinstalla in rosso · <i><b>System</b>: checks, workshop mode for all MG4 apps, Licence and red Uninstall</i></sub></td>
 <td width="50%" valign="top"><img src="docs/adb-0.1.3-licenza-giorno.png" alt="Licenza · Licence" width="100%"><br>
 <sub><b>Licenza</b> GNU GPL-3.0 o successive, leggibile anche senza internet · <i><b>Licence</b> GNU GPL-3.0 or later, readable without internet</i></sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/adb-0.1.3-impostazioni-aspetto-notte.png" alt="Aspetto e lingua · Look and language" width="100%"><br>
-<sub><b>Aspetto e lingua</b>: tema automatico, chiaro o scuro e 8 lingue · <i><b>Look and language</b>: automatic, light or dark theme and 8 languages</i></sub></td>
+<td width="50%" valign="top"><img src="docs/adb-0.1.4-tema-launcher-giorno.png" alt="Aspetto e lingua · Look and language" width="100%"><br>
+<sub><b>Aspetto e lingua</b>: il tema segue MG4 Launcher (senza launcher: automatico, chiaro o scuro) e 8 lingue · <i><b>Look and language</b>: the theme follows MG4 Launcher (without it: automatic, light or dark) and 8 languages</i></sub></td>
 <td width="50%" valign="top"><img src="docs/adb-0.1.3-icone.png" alt="Icona chiara e scura · Light and dark icon" width="100%"><br>
 <sub><b>Icona</b> chiara per il tema giorno e scura per la notte · <i><b>Icon</b>: light for the day theme, dark for the night</i></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/adb-0.1.4-officina-conferma-giorno.png" alt="Conferma della modalità officina · Workshop mode confirmation" width="100%"><br>
+<sub><b>Modalità officina</b>: 1, 3 o 7 giorni, con l'elenco di cosa succede · <i><b>Workshop mode</b>: 1, 3 or 7 days, with the list of what happens</i></sub></td>
+<td width="50%" valign="top"><img src="docs/adb-0.1.4-principale-dopo-officina-notte.png" alt="Debug spento per l'officina · Debug turned off for the workshop" width="100%"><br>
+<sub><b>Dopo l'officina</b> il debug resta spento: lo riaccendi tu · <i><b>After the workshop</b> debug stays off: you turn it back on</i></sub></td>
 </tr>
 </table>
 
@@ -84,7 +90,9 @@ dalle impostazioni del launcher MG4.
 - **Conferma del computer**: la prima volta che colleghi un computer, MG4 ADB mostra la sua impronta e chiede
   «Rifiuta», «Solo questa volta» o «Consenti sempre» (l'infotainment MG4 non ha questa finestra di suo). Compare solo
   con la leva in P.
-- **Tema** giorno/notte come il launcher, oppure chiaro o scuro. **8 lingue**: italiano, inglese, spagnolo, tedesco,
+- **Modalità officina** comune a tutte le app MG4 (Impostazioni → Sistema): quando è attiva MG4 ADB spegne l'ADB via
+  USB e via Wi-Fi e alla fine **non lo riaccende da solo**, per sicurezza: lo riaccendi tu quando ti serve.
+- **Tema**: con MG4 Launcher installato segue il suo giorno/notte; senza, giorno/notte automatico, chiaro o scuro. **8 lingue**: italiano, inglese, spagnolo, tedesco,
   portoghese, francese, turco e polacco.
 
 ### Rischi, spiegati semplici
@@ -108,7 +116,7 @@ dalle impostazioni del launcher MG4.
 **Da computer, con [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4ADB-0.1.3.apk
+adb install -r -f MG4ADB-0.1.4.apk
 ```
 
 L'APK è firmato con la chiave di piattaforma e gira come utente di sistema: solo così può comandare l'ADB.
@@ -140,12 +148,9 @@ MG4 ADB è e resterà **gratuita**. Se ti è utile puoi lasciare un'offerta **vo
 
 ### Versioni
 
-#### 0.1.3
-- ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555.
-- Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore.
-- Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4.
-- Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet.
-- Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager.
+#### 0.1.4
+- Officina comune: in modalità officina il debug USB e Wi-Fi si spegne e non si riaccende da solo.
+- Tema: segue MG4 Launcher quando è installato.
 
 Versioni precedenti: [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -167,7 +172,9 @@ settings.
   changed; otherwise it says so, puts everything back and does not retry by itself.
 - **Computer confirmation**: the first time you connect a computer, MG4 ADB shows its fingerprint and asks «Deny»,
   «Just this once» or «Always allow» (the MG4 infotainment has no such window of its own). Only with the lever in P.
-- Day/night **theme** like the launcher, or light or dark. **8 languages**: Italian, English, Spanish, German,
+- **Workshop mode** shared by all MG4 apps (Settings → System): while it is on MG4 ADB turns ADB over USB and Wi-Fi
+  off and at the end it **does not turn it back on by itself**, for safety: you turn it back on when you need it.
+- **Theme**: with MG4 Launcher installed it follows its day/night; without it, automatic day/night, light or dark. **8 languages**: Italian, English, Spanish, German,
   Portuguese, French, Turkish and Polish.
 
 ### Risks, in plain words
@@ -191,7 +198,7 @@ settings.
 **From a computer, with [adb](https://developer.android.com/tools/releases/platform-tools)**
 
 ```bash
-adb install -r -f MG4ADB-0.1.3.apk
+adb install -r -f MG4ADB-0.1.4.apk
 ```
 
 The APK is signed with the platform key and runs as the system user: that is the only way to control ADB.
@@ -223,12 +230,9 @@ amount: even **€2** is a great help. So is a star on the repository or a bug r
 
 ### Changelog
 
-#### 0.1.3
-- ADB over Wi-Fi: the port is always 5555; a port chosen before is set back to 5555.
-- Computer confirmation: when ADB turns off the log shows "listening stopped" instead of an error.
-- Screen: X and gear with the same drawing, size and position as the other MG4 apps.
-- Licence: new item in Settings → System with the GNU GPL-3.0 or later licence, readable without internet.
-- Icon: light version for the day theme, used by the launcher, the Store and the Task Manager.
+#### 0.1.4
+- Shared workshop mode: in workshop mode USB and Wi-Fi debugging turns off and does not turn back on by itself.
+- Theme: follows MG4 Launcher when it is installed.
 
 Earlier versions: [`CHANGELOG.md`](CHANGELOG.md).
 

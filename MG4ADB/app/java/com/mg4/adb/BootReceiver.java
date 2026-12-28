@@ -21,6 +21,17 @@ public final class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         String a = i == null ? "?" : i.getAction();
+        if (Officina.ACTION_SCADENZA.equals(a)) {   // 0.1.4: allarme alla fine dell'officina comune (solo dall'app stessa)
+            PendingResult pr = goAsync();
+            new Thread(() -> {
+                try {
+                    Officina.apply(c, "scadenza");
+                } finally {
+                    pr.finish();
+                }
+            }, "mg4-adb-officina-fine").start();
+            return;
+        }
         boolean update = Intent.ACTION_MY_PACKAGE_REPLACED.equals(a);
         Store.event(c, "avvio: " + (update ? "dopo l'aggiornamento alla " + BuildInfo.version(c) : a));
         schedule(c);

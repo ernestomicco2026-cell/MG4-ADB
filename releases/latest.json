@@ -1,7 +1,7 @@
 {
-  "version": "0.1.3",
-  "apk": "releases/MG4ADB-0.1.3.apk",
-  "size": 185855,
-  "sha256": "e8cc564b26f4cd4c5ab3a362ac28a493854e3b25978672182874ff2965070ff5",
-  "notes": "ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555. Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore. Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4. Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet. Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager."
+  "version": "0.1.4",
+  "apk": "releases/MG4ADB-0.1.4.apk",
+  "size": 206335,
+  "sha256": "881a0912d22a94da84e17815a3fd1cdb628ea998d198f664e2731cb5cc66a79f",
+  "notes": "Officina comune: in modalità officina il debug USB e Wi-Fi si spegne e non si riaccende da solo. Tema: segue MG4 Launcher quando è installato."
 }

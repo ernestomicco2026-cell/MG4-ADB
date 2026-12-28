@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Licence complète (en anglais, comme l\'original)</string>
     <string name="l_missing" formatted="false">Le texte de la licence n\'est pas dans l\'appli : il se trouve dans le fichier LICENSE du code source.</string>
     <string name="d_close" formatted="false">Fermer</string>
+    <string name="g_officina" formatted="false">Mode atelier (toutes les applis MG4)</string>
+    <string name="s_officina_off" formatted="false">Désactivé</string>
+    <string name="s_officina_sub" formatted="false">Rétablit les applis MG d\'origine et arrête mises à jour et alertes de toutes les applis MG4.</string>
+    <string name="s_officina_1d" formatted="false">1 jour</string>
+    <string name="s_officina_3d" formatted="false">3 jours</string>
+    <string name="s_officina_7d" formatted="false">7 jours</string>
+    <string name="s_officina_on" formatted="false">Activer</string>
+    <string name="s_officina_until">Actif jusqu\'au %1$s à %2$s</string>
+    <string name="s_officina_end" formatted="false">Terminer</string>
+    <string name="s_officina_store" formatted="false">Ouvrir MG4 Store</string>
+    <string name="s_officina_nowrite" formatted="false">S\'active et se termine depuis MG4 Store.</string>
+    <string name="d_officina_title" formatted="false">Activer le mode atelier pour toutes les applis MG4 ?</string>
+    <string name="d_officina_text">Pendant %1$s :\n· les applis MG d\'origine reviennent\n· aucune mise à jour ni alerte des applis MG4\n· MG4 ADB coupe le débogage USB et Wi-Fi : à la fin, c\'est toi qui le réactives\nOn peut terminer avant dans Réglages → Système.</string>
+    <string name="m_officina_active">Mode atelier actif jusqu\'au %1$s à %2$s : le débogage est coupé.</string>
+    <string name="m_officina_done" formatted="false">Le débogage a été coupé pour l\'atelier. Réactive-le à la main quand tu en as besoin.</string>
+    <string name="u_officina" formatted="false">Mode atelier actif : mises à jour suspendues jusqu\'à la fin.</string>
+    <string name="s_theme_launcher" formatted="false">Le thème suit MG4 Launcher</string>
+    <string name="s_theme_launcher_sub" formatted="false">Jour et nuit changent en même temps que le launcher.</string>
 </resources>

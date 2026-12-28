@@ -10,7 +10,7 @@ CP="$ROOT/build/classes:$ROOT/../tools/android.jar"
 OUT="$ROOT/build/prove"
 rm -rf "$OUT" && mkdir -p "$OUT"
 javac -nowarn -encoding UTF-8 -cp "$CP" -d "$OUT" "$ROOT/prove/"*.java
-for t in ProveMarcia ProvePorta ProveChiavi; do
+for t in ProveMarcia ProvePorta ProveChiavi ProveOfficina ProveTema ProveAggiornamenti; do
   java -cp "$OUT:$CP" "com.mg4.adb.$t"
 done
 python3 "$ROOT/prove/spdx.py"

@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Licenza completa (in inglese, come l\'originale)</string>
     <string name="l_missing" formatted="false">Il testo della licenza non è nell\'app: lo trovi nel file LICENSE del codice sorgente.</string>
     <string name="d_close" formatted="false">Chiudi</string>
+    <string name="g_officina" formatted="false">Modalità officina (tutte le app MG4)</string>
+    <string name="s_officina_off" formatted="false">Spenta</string>
+    <string name="s_officina_sub" formatted="false">Ridà le app originali MG e ferma aggiornamenti e avvisi di tutte le app MG4.</string>
+    <string name="s_officina_1d" formatted="false">1 giorno</string>
+    <string name="s_officina_3d" formatted="false">3 giorni</string>
+    <string name="s_officina_7d" formatted="false">7 giorni</string>
+    <string name="s_officina_on" formatted="false">Attiva</string>
+    <string name="s_officina_until">Attiva fino al %1$s alle %2$s</string>
+    <string name="s_officina_end" formatted="false">Termina</string>
+    <string name="s_officina_store" formatted="false">Apri MG4 Store</string>
+    <string name="s_officina_nowrite" formatted="false">Si attiva e si termina da MG4 Store.</string>
+    <string name="d_officina_title" formatted="false">Attivare la modalità officina per tutte le app MG4?</string>
+    <string name="d_officina_text">Per %1$s:\n· tornano le app originali MG\n· nessun aggiornamento e nessun avviso delle app MG4\n· MG4 ADB spegne il debug USB e Wi-Fi: alla fine lo riaccendi tu\nSi può terminare prima da Impostazioni → Sistema.</string>
+    <string name="m_officina_active">Modalità officina attiva fino al %1$s alle %2$s: il debug è spento.</string>
+    <string name="m_officina_done" formatted="false">Il debug è stato spento per l\'officina. Riaccendilo a mano quando ti serve.</string>
+    <string name="u_officina" formatted="false">Modalità officina attiva: aggiornamenti fermi fino alla fine.</string>
+    <string name="s_theme_launcher" formatted="false">Il tema segue MG4 Launcher</string>
+    <string name="s_theme_launcher_sub" formatted="false">Giorno e notte cambiano insieme al launcher.</string>
 </resources>

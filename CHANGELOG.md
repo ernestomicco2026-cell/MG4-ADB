@@ -4,6 +4,13 @@
 
 ## Italiano
 
+#### 0.1.3
+- ADB via Wi-Fi: la porta è sempre 5555; una porta scelta in precedenza viene riportata a 5555.
+- Conferma del computer: quando l'ADB si spegne il registro indica «ascolto fermato» invece di un errore.
+- Schermata: X e ingranaggio con lo stesso disegno, la stessa misura e la stessa posizione delle altre app MG4.
+- Licenza: nuova voce in Impostazioni → Sistema con la licenza GNU GPL-3.0 o successive, leggibile anche senza internet.
+- Icona: versione chiara per il tema giorno, usata da launcher, Store e Task Manager.
+
 #### 0.1.2
 - Leva del cambio: il registro riporta sempre il valore ricevuto dall'auto, compresa la risposta vuota.
 - Leva del cambio: prima della marcia si leggono accensione e stato READY; con l'auto spenta o il servizio non pronto la lettura risulta «non disponibile».
@@ -22,6 +29,13 @@
   da soli in Wi-Fi, 8 lingue.
 
 ## English
+
+#### 0.1.3
+- ADB over Wi-Fi: the port is always 5555; a port chosen before is set back to 5555.
+- Computer confirmation: when ADB turns off the log shows "listening stopped" instead of an error.
+- Screen: X and gear with the same drawing, size and position as the other MG4 apps.
+- Licence: new item in Settings → System with the GNU GPL-3.0 or later licence, readable without internet.
+- Icon: light version for the day theme, used by the launcher, the Store and the Task Manager.
 
 #### 0.1.2
 - Gear lever: the log always shows the value received from the car, including an empty reply.

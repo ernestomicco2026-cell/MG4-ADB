@@ -104,6 +104,10 @@ final class Ui {
 
     /** Testo su più righe (a capo sulle parole); restituisce la y dopo l'ultima riga. */
     float wrap(String s, float x, float y, float size, float maxW, float lineH, int color, Typeface tf) {
+        if (s.indexOf('\n') >= 0) {   // 0.1.4: righe separate (elenco nelle finestre di conferma)
+            for (String line : s.split("\n")) y = wrap(line, x, y, size, maxW, lineH, color, tf);
+            return y;
+        }
         String[] words = s.split(" ");
         StringBuilder row = new StringBuilder();
         for (String w : words) {

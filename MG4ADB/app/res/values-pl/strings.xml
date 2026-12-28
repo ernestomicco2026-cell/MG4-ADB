@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Pełna licencja (po angielsku, jak oryginał)</string>
     <string name="l_missing" formatted="false">Tekstu licencji nie ma w aplikacji: znajdziesz go w pliku LICENSE w kodzie źródłowym.</string>
     <string name="d_close" formatted="false">Zamknij</string>
+    <string name="g_officina" formatted="false">Tryb serwisowy (wszystkie aplikacje MG4)</string>
+    <string name="s_officina_off" formatted="false">Wyłączony</string>
+    <string name="s_officina_sub" formatted="false">Przywraca oryginalne aplikacje MG i wstrzymuje aktualizacje i powiadomienia wszystkich aplikacji MG4.</string>
+    <string name="s_officina_1d" formatted="false">1 dzień</string>
+    <string name="s_officina_3d" formatted="false">3 dni</string>
+    <string name="s_officina_7d" formatted="false">7 dni</string>
+    <string name="s_officina_on" formatted="false">Włącz</string>
+    <string name="s_officina_until">Włączony do %1$s, godz. %2$s</string>
+    <string name="s_officina_end" formatted="false">Zakończ</string>
+    <string name="s_officina_store" formatted="false">Otwórz MG4 Store</string>
+    <string name="s_officina_nowrite" formatted="false">Włącza się i kończy w MG4 Store.</string>
+    <string name="d_officina_title" formatted="false">Włączyć tryb serwisowy dla wszystkich aplikacji MG4?</string>
+    <string name="d_officina_text">Przez %1$s:\n· wracają oryginalne aplikacje MG\n· żadnych aktualizacji ani powiadomień z aplikacji MG4\n· MG4 ADB wyłącza debugowanie USB i Wi-Fi: potem włączasz je sam\nMożna zakończyć wcześniej w Ustawienia → System.</string>
+    <string name="m_officina_active">Tryb serwisowy włączony do %1$s, godz. %2$s: debugowanie jest wyłączone.</string>
+    <string name="m_officina_done" formatted="false">Debugowanie wyłączono na czas serwisu. Włącz je ręcznie, gdy będzie potrzebne.</string>
+    <string name="u_officina" formatted="false">Tryb serwisowy włączony: aktualizacje wstrzymane do końca.</string>
+    <string name="s_theme_launcher" formatted="false">Motyw podąża za MG4 Launcher</string>
+    <string name="s_theme_launcher_sub" formatted="false">Dzień i noc zmieniają się razem z launcherem.</string>
 </resources>

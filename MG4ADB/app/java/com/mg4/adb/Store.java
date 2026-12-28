@@ -50,6 +50,35 @@ final class Store {
         sp(c).edit().putBoolean("vuoleWifi", v).commit();
     }
 
+    // ---- 0.1.4: officina comune (memoria DE: si legge anche prima dello sblocco) ----------------------------------
+
+    /** Ultimo stato dell'officina comune visto da MG4 ADB (per accorgersi dei cambi). */
+    static boolean officinaSeen(Context c) {
+        return sp(c).getBoolean("officinaVista", false);
+    }
+
+    static void setOfficinaSeen(Context c, boolean v) {
+        sp(c).edit().putBoolean("officinaVista", v).commit();
+    }
+
+    /** Giorno dell'ultima riga «officina.stato» mentre è attiva (al massimo una al giorno). */
+    static String officinaDay(Context c) {
+        return sp(c).getString("officinaGiorno", "");
+    }
+
+    static void setOfficinaDay(Context c, String v) {
+        sp(c).edit().putString("officinaGiorno", v).commit();
+    }
+
+    /** Il debug è stato spento per l'officina: si mostra finché l'utente non riaccende USB o Wi-Fi a mano. */
+    static boolean officinaOff(Context c) {
+        return sp(c).getBoolean("officinaSpento", false);
+    }
+
+    static void setOfficinaOff(Context c, boolean v) {
+        sp(c).edit().putBoolean("officinaSpento", v).commit();
+    }
+
     /**
      * 0.1.3: la porta non si sceglie più. Se ne era salvata una la toglie (una volta sola) e, se non era 5555, scrive
      * «porta: riportata a 5555 da …». Se l'ADB Wi-Fi è acceso su un'altra porta lo rimette su 5555 Adb.reconcile, solo
@@ -257,6 +286,9 @@ final class Store {
 
     private static void write(Context c) {
         try {
+            // 0.1.4: niente memoria normale prima dello sblocco (il registro si scrive anche da LOCKED_BOOT_COMPLETED)
+            android.os.UserManager um = (android.os.UserManager) c.getSystemService(Context.USER_SERVICE);
+            if (um == null || !um.isUserUnlocked()) return;
             File dir = c.getApplicationContext().getExternalFilesDir(null);
             if (dir == null) return;
             try (FileOutputStream o = new FileOutputStream(new File(dir, "diagnostica.txt"))) {

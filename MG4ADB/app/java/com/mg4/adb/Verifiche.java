@@ -22,7 +22,8 @@ import java.util.concurrent.TimeUnit;
  * Controllo funzioni di MG4 ADB (solo letture, non accende e non spegne niente). Parte da solo una volta per versione
  * (prima apertura della schermata dopo l'installazione o un aggiornamento) e a mano da Impostazioni → Sistema.
  * Righe nel log: verifica.proprieta, verifica.usb, verifica.wifi, verifica.servizio, verifica.chiavi, verifica.rete e
- * (0.1.3, regole comuni delle app MG4) verifica.tasti, verifica.licenza, verifica.icone.
+ * (0.1.3, regole comuni delle app MG4) verifica.tasti, verifica.licenza, verifica.icone e (0.1.4) verifica.officina,
+ * verifica.tema.
  */
 final class Verifiche {
     static final String SI = "✓", NO = "✗", ND = "non disponibile";
@@ -58,7 +59,7 @@ final class Verifiche {
     private static String all(Context ctx, String why) {
         String v = BuildInfo.version(ctx);
         String p = proprieta(ctx), u = usb(ctx), w = wifi(ctx), s = servizio(ctx), k = Chiavi.verify(ctx), r = Rete.verify(ctx);
-        String t = tasti(ctx), l = licenza(ctx), i = icone(ctx);
+        String t = tasti(ctx), l = licenza(ctx), i = icone(ctx), o = Officina.verify(ctx), m = Tema.verify(ctx);
         Store.event(ctx, "verifica " + v + " (" + why + ")");
         Store.event(ctx, "verifica.proprieta: " + p);
         Store.event(ctx, "verifica.usb: " + u);
@@ -69,7 +70,9 @@ final class Verifiche {
         Store.event(ctx, "verifica.tasti: " + t);
         Store.event(ctx, "verifica.licenza: " + l);
         Store.event(ctx, "verifica.icone: " + i);
-        int bad = count(p) + count(u) + count(w) + count(s) + count(k) + count(t) + count(l) + count(i);
+        Store.event(ctx, "verifica.officina: " + o);
+        Store.event(ctx, "verifica.tema: " + m);
+        int bad = count(p) + count(u) + count(w) + count(s) + count(k) + count(t) + count(l) + count(i) + count(o) + count(m);
         String sum = new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.US).format(new java.util.Date())
                 + " · " + (bad == 0 ? "tutto a posto" : bad + " problemi");
         Store.setLastCheck(ctx, sum);

@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Licença completa (em inglês, como o original)</string>
     <string name="l_missing" formatted="false">O texto da licença não está na app: está no ficheiro LICENSE do código-fonte.</string>
     <string name="d_close" formatted="false">Fechar</string>
+    <string name="g_officina" formatted="false">Modo oficina (todas as apps MG4)</string>
+    <string name="s_officina_off" formatted="false">Desligado</string>
+    <string name="s_officina_sub" formatted="false">Repõe as apps originais MG e para atualizações e avisos de todas as apps MG4.</string>
+    <string name="s_officina_1d" formatted="false">1 dia</string>
+    <string name="s_officina_3d" formatted="false">3 dias</string>
+    <string name="s_officina_7d" formatted="false">7 dias</string>
+    <string name="s_officina_on" formatted="false">Ativar</string>
+    <string name="s_officina_until">Ativo até %1$s às %2$s</string>
+    <string name="s_officina_end" formatted="false">Terminar</string>
+    <string name="s_officina_store" formatted="false">Abrir MG4 Store</string>
+    <string name="s_officina_nowrite" formatted="false">Ativa-se e termina-se no MG4 Store.</string>
+    <string name="d_officina_title" formatted="false">Ativar o modo oficina para todas as apps MG4?</string>
+    <string name="d_officina_text">Durante %1$s:\n· voltam as apps originais MG\n· nenhuma atualização nem aviso das apps MG4\n· o MG4 ADB desliga a depuração USB e Wi-Fi: no fim voltas a ligá-la tu\nPode terminar antes em Definições → Sistema.</string>
+    <string name="m_officina_active">Modo oficina ativo até %1$s às %2$s: a depuração está desligada.</string>
+    <string name="m_officina_done" formatted="false">A depuração foi desligada para a oficina. Volta a ligá-la à mão quando precisares.</string>
+    <string name="u_officina" formatted="false">Modo oficina ativo: atualizações paradas até ao fim.</string>
+    <string name="s_theme_launcher" formatted="false">O tema segue o MG4 Launcher</string>
+    <string name="s_theme_launcher_sub" formatted="false">Dia e noite mudam junto com o launcher.</string>
 </resources>

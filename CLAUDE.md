@@ -6,7 +6,7 @@
   (`android:sharedUserId="android.uid.system"`, firma di piattaforma `keys/platform.p12`, esclusa da git: si prende da `ProgettiMG4/Launcher/SWI68/Occorrente/segreti/`): senza, non può scrivere le
   proprietà USB né riavviare adbd.
 - Idea da ADBUtil di lkernan (MIT): codice scritto da zero, crediti nel README.
-- Repository **privato** `ernestomicco2026-cell/MG4-ADB`. Nello Store con l'etichetta **ALPHA**.
+- Repository **pubblico** `ernestomicco2026-cell/MG4-ADB`. Nello Store con l'etichetta **ALPHA**.
 
 ## File principali (MG4ADB/app/java/com/mg4/adb)
 | File | Cosa fa |
@@ -16,13 +16,14 @@
 | `Marcia.java` | leva (SAIC IVehicleConditionService 5 su SWI68/133, prima accensione 4 e READY 8; caradapter ICarStateService 5 dopo isReady 3 su SWI69/132; 1 = P, codici 1–4); auto spenta o servizio non pronto = «non disponibile» |
 | `Chiavi.java` | conferma del computer: legge «Received public key» di UsbDebuggingManager, finestra propria, IUsbManager.allowUsbDebugging |
 | `AdbService.java` | servizio per il launcher (permesso di firma `com.mg4.adb.permission.CONTROLLO`), ripristino all'avvio, ascolto chiavi |
-| `BootReceiver.java`, `Lavoro.java` | avvio e aggiornamento: rimette lo stato scelto; lavoro ogni 6 ore (aggiornamenti, verifica) |
+| `BootReceiver.java`, `Lavoro.java` | avvio e aggiornamento: rimette lo stato scelto; lavoro ogni 6 ore (aggiornamenti, verifica); allarme di fine officina |
+| `Officina.java` | officina comune (0.1.4): Settings.Global `mg4_officina_fino`/`mg4_officina_da`, osservatore, allarme a fine; all'accensione spegne USB e Wi-Fi e toglie la scelta salvata, alla fine NON riaccende |
 | `Verifiche.java` | controllo funzioni (solo letture): verifica.proprieta/usb/wifi/servizio/chiavi/rete/tasti/licenza/icone |
 | `LicenzaTesto.java` | testo completo della licenza (assets LICENSE e licenses/), scorrevole, X piccola |
 | `AdbView.java`, `AdbActivity.java` | schermata 1920×720 e impostazioni sul modello del launcher |
 | `Updater.java`, `Rete.java`, `ReteJob.java` | aggiornamenti (repo privato → catalogo pubblico dello Store, voce `adb`), Wi-Fi da soli, dati con l'ok |
 | `LogSend.java`, `Store.java` | log nel ponte (`ADB-<modello>/<id>/<data>/`), preferenze e registro |
-| `Tema.java`, `L.java`, `Ui.java`, `Model.java`, `Rpc.java`, `ServiceLink.java` | copiati da MG4 Energia |
+| `Tema.java`, `L.java`, `Ui.java`, `Model.java`, `Rpc.java`, `ServiceLink.java` | copiati da MG4 Energia; dalla 0.1.4 `Tema` segue Settings.Global `mg4_tema` di MG4 Launcher (preferenze in memoria DE) |
 
 ## Regole
 - Rispondere in italiano, semplice. Se manca qualcosa ci si ferma e si chiede a Ernesto.
@@ -32,6 +33,7 @@
   (`python3 i18n.py && python3 controlla-testi.py`). Palette MG4 fissa.
 - **Nessuna strada per accendere l'ADB senza l'utente**: la schermata accende solo dopo il tocco e l'avviso; il
   servizio è protetto dal permesso di firma; il ricevitore dell'avvio non è esportato e rimette solo la scelta salvata.
+- Durante l'officina comune: niente aggiornamenti; a fine officina il debug resta spento (lo riaccende l'utente).
 - Wi-Fi solo con la leva letta e in P (anche dal servizio). Mai «fatto» senza stato riletto; se non cambia si rimette
   com'era. Niente tentativi a raffica.
 - Nei log mai l'IP completo (solo «presente») né il nome della rete; mai l'impronta del computer.
@@ -41,7 +43,7 @@
 `cd MG4ADB && ./build.sh` → `build/MG4ADB-<versione>.apk` (aapt2 → javac → D8 → firma v1+v2). Servono in `tools/`
 `log-token.txt` e `log-relay.txt` (da `ProgettiMG4/Launcher/SWI68/Occorrente/segreti/`); android.jar, d8.jar e apksig.jar
 li scarica build.sh; build.sh copia anche `LICENSE` e `licenses/` negli assets dell'APK. Prove senza Android (leva,
-porta fissa, Chiavi, righe SPDX): `./prove/prove.sh` dopo `./build.sh`. Anteprime: banco Robolectric descritto in `ProgettiMG4/ADB/Occorrente/HANDOFF.md`.
+porta fissa, Chiavi, officina, tema, aggiornamenti saltati, righe SPDX): `./prove/prove.sh` dopo `./build.sh`. Anteprime: banco Robolectric descritto in `ProgettiMG4/ADB/Occorrente/HANDOFF.md`.
 
 ## A ogni nuova versione
 `version.properties`, `releases/latest.json` (version, apk, size, sha256, notes), changelog IT + EN del README

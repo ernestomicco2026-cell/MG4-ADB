@@ -133,6 +133,7 @@ public final class AdbService extends Service {
     public void onCreate() {
         super.onCreate();
         L.init(this, Store.language(this));
+        Officina.start(this);   // 0.1.4: officina comune seguita dal vivo finché il processo è vivo
     }
 
     @Override
@@ -160,6 +161,7 @@ public final class AdbService extends Service {
         String why = intent.getStringExtra("perche");
         new Thread(() -> {
             try {
+                Officina.apply(this, why == null ? "avvio" : why);   // 0.1.4: prima l'officina, poi il ripristino
                 for (int i = 0; i < MAX_TRIES; i++) {
                     if (Adb.get(this).reconcile(why == null ? "avvio" : why)) break;
                     if (i == MAX_TRIES - 1) Store.event(this, "ripristino: il Wi-Fi resta spento finché la leva non è in P (riprovato " + MAX_TRIES + " volte)");

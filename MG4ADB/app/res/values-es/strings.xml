@@ -144,4 +144,22 @@
     <string name="l_full_title" formatted="false">Licencia completa (en inglés, como el original)</string>
     <string name="l_missing" formatted="false">El texto de la licencia no está en la app: está en el archivo LICENSE del código fuente.</string>
     <string name="d_close" formatted="false">Cerrar</string>
+    <string name="g_officina" formatted="false">Modo taller (todas las apps MG4)</string>
+    <string name="s_officina_off" formatted="false">Desactivado</string>
+    <string name="s_officina_sub" formatted="false">Devuelve las apps originales de MG y detiene actualizaciones y avisos de todas las apps MG4.</string>
+    <string name="s_officina_1d" formatted="false">1 día</string>
+    <string name="s_officina_3d" formatted="false">3 días</string>
+    <string name="s_officina_7d" formatted="false">7 días</string>
+    <string name="s_officina_on" formatted="false">Activar</string>
+    <string name="s_officina_until">Activo hasta el %1$s a las %2$s</string>
+    <string name="s_officina_end" formatted="false">Terminar</string>
+    <string name="s_officina_store" formatted="false">Abrir MG4 Store</string>
+    <string name="s_officina_nowrite" formatted="false">Se activa y se termina desde MG4 Store.</string>
+    <string name="d_officina_title" formatted="false">¿Activar el modo taller para todas las apps MG4?</string>
+    <string name="d_officina_text">Durante %1$s:\n· vuelven las apps originales de MG\n· ninguna actualización ni aviso de las apps MG4\n· MG4 ADB apaga la depuración USB y Wi-Fi: al final la vuelves a activar tú\nSe puede terminar antes en Ajustes → Sistema.</string>
+    <string name="m_officina_active">Modo taller activo hasta el %1$s a las %2$s: la depuración está apagada.</string>
+    <string name="m_officina_done" formatted="false">La depuración se apagó por el taller. Vuelve a activarla a mano cuando la necesites.</string>
+    <string name="u_officina" formatted="false">Modo taller activo: actualizaciones detenidas hasta que termine.</string>
+    <string name="s_theme_launcher" formatted="false">El tema sigue a MG4 Launcher</string>
+    <string name="s_theme_launcher_sub" formatted="false">Día y noche cambian junto con el launcher.</string>
 </resources>
